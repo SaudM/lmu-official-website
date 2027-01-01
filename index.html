@@ -1,904 +1,426 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KCFLDX1ZPC"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-
-        gtag('js', new Date());
-
-        gtag('config', 'G-KCFLDX1ZPC');
-    </script>
-
-    <script type="text/javascript">
-        (function (c, l, a, r, i, t, y) {
-            c[a] = c[a] || function () {
-                (c[a].q = c[a].q || []).push(arguments)
-            };
-            t = l.createElement(r);
-            t.async = 1;
-            t.src = "https://www.clarity.ms/tag/" + i;
-            y = l.getElementsByTagName(r)[0];
-            y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "i1hyqath37");
-    </script>
-    <!--basic-->
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1"><!--mobile metas-->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="viewport" content="initial-scale=1, maximum-scale=1"><!--site metas-->
-    <title>
-        LMU AI 面向内容创作与 SEO/GEO 的 AI 工具平台，AI 写作与 AI 文案</title>
-    <meta name="keywords"
-        content="LMU AI, SEO工具, GEO, 生成式引擎优化, AI内容创作, AI写作, AI文案, 内容写作工具, 智能写作, SEO内容, AI工具, AI助手, AI工具箱, Kimi, DeepSeek, 通义千问, OpenClaw, 大模型API, 大模型API网关">
-    <meta name="description"
-        content="LMU AI 是面向内容创作与 SEO/GEO（生成式引擎优化）的 AI 工具平台，提供 AI 写作、内容创作、AI 文案、智能助手等多种 AI 工具，支持 Kimi、DeepSeek、通义千问 等主流大模型，并通过开放 API 接入其他软件。已通过国家生成式人工智能服务备案，提升内容创作与办公效率。">
-    <meta name="author" content="LMU, Inc.">
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="LMU AI 面向内容创作与 SEO/GEO 的 AI 工具平台">
-    <meta property="og:description" content="LMU AI 面向内容创作与 SEO/GEO 的 AI 工具平台，提供 AI 写作、内容创作、AI 文案与智能助手，支持 Kimi、DeepSeek、通义千问 等大模型，已通过国家生成式AI服务备案。">
-    <meta property="og:image" content="https://lmuai.com/images/banner-img.png">
-    <meta property="og:url" content="https://lmuai.com/">
-    <meta property="og:locale" content="zh_CN">
-    <meta property="og:site_name" content="LMU AI">
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="LMU AI 面向内容创作与 SEO/GEO 的 AI 工具平台">
-    <meta name="twitter:description" content="面向内容创作与 SEO/GEO 的 AI 工具平台，提供 AI 写作、内容创作与智能助手，已通过国家生成式AI服务备案。">
-    <meta name="twitter:image" content="https://lmuai.com/images/banner-img.png">
-    <!-- Canonical -->
-    <link rel="canonical" href="https://lmuai.com/">
-    <!--bootstrap css-->
-    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css"><!--style css-->
-    <link rel="stylesheet" type="text/css" href="css/style.css"><!--Responsive-->
-    <link rel="stylesheet" href="css/responsive.css"><!--fevicon-->
-    <link rel="icon" href="images/fevicon.png" type="image/gif" /><!--font css-->
-    <link href="css/fonts.css" rel="stylesheet"><!--Scrollbar Custom CSS-->
-    <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css"><!--Tweaks for older IEs-->
-    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/4.0.3/css/font-awesome.css">
-    <!-- Three.js Library -->
-    <script src="js/three.min.js"></script>
-    <!-- GSAP Animation Library -->
-    <script src="js/gsap.min.js"></script>
-    <script src="js/ScrollTrigger.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LMU AI — 统一国产大模型接口、AI 知识库与企业定制软件交付</title>
+<meta name="description" content="北京心彩未来科技有限公司旗下 LMU AI 多产品矩阵：LMU API 大模型统一网关、LMU Agent 知识库与 SEO/GEO 平台、LMU Enterprise 企业定制软件开发与交付、LMU Tools 效率工具。已通过国家生成式人工智能服务备案（Beijing-LMUAI-20251201S0138）。">
+<meta name="keywords" content="LMU AI,大模型API网关,AI知识库,SEO,GEO,企业定制软件开发,北京心彩未来科技有限公司,DeepSeek,Kimi,通义千问">
+<meta name="author" content="北京心彩未来科技有限公司">
+<link rel="canonical" href="https://lmuai.com/">
+<link rel="icon" href="images/fevicon.png" type="image/png">
+<meta property="og:title" content="LMU AI — 统一国产大模型接口与企业级智能体平台">
+<meta property="og:description" content="聚合大模型 API 网关、AI 知识库、企业定制软件开发与交付、Mac 性能释放四大独立产品线。">
+<meta property="og:url" content="https://lmuai.com/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/lmu-v7.css">
 </head>
-
 <body>
-    <div class="header_section">
-        <div class="container-fluid">
-            <nav class="navbar navbar-expand-lg navbar-light bg-light"><a class="navbar-brand" href="index.html"><img
-                        src="images/logo.png"></a>
-                <button class="navbar-toggler" type="button" data-toggle="collapse"
-                    data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                    aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav ml-auto">
-                        <li class="nav-item"><a class="nav-link" href="index.html">主页</a></li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navProductDropdown" role="button"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">产品</a>
-                            <div class="dropdown-menu" aria-labelledby="navProductDropdown"
-                                style="background:#282727; border:none; border-radius:8px; min-width:180px;">
-                                <a class="dropdown-item" href="https://ai.lmuai.com/model/share" target="_blank"
-                                    style="color:#fefefd; padding:10px 20px; font-size:15px;">
-                                    <i class="fa fa-magic" aria-hidden="true"
-                                        style="margin-right:8px; color:#f75b59;"></i>AI 知识库
-                                </a>
-                                <a class="dropdown-item" href="https://api.lmuai.com/home" target="_blank"
-                                    style="color:#fefefd; padding:10px 20px; font-size:15px;">
-                                    <i class="fa fa-bolt" aria-hidden="true"
-                                        style="margin-right:8px; color:#f75b59;"></i>大模型 API 网关
-                                </a>
-                                <a class="dropdown-item" href="https://betaflow.fulitimes.com/" target="_blank"
-                                    style="color:#fefefd; padding:10px 20px; font-size:15px;">
-                                    <i class="fa fa-flask" aria-hidden="true"
-                                        style="margin-right:8px; color:#f75b59;"></i>软件内测管理
-                                </a>
-                                <a class="dropdown-item" href="https://fupan.fulitimes.com/" target="_blank"
-                                    style="color:#fefefd; padding:10px 20px; font-size:15px;">
-                                    <i class="fa fa-cogs" aria-hidden="true"
-                                        style="margin-right:8px; color:#f75b59;"></i>AI量化策略
-                                </a>
-                                <a class="dropdown-item" href="https://tools.lmuai.com/" target="_blank"
-                                    style="color:#fefefd; padding:10px 20px; font-size:15px;">
-                                    <i class="fa fa-desktop" aria-hidden="true"
-                                        style="margin-right:8px; color:#f75b59;"></i>Mac 性能释放
-                                </a>
-                            </div>
-                        </li>
-                        <li class="nav-item"><a class="nav-link" id="scrollToFeatures">特征</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://docs.lmuai.com" target="_blank">模型API文档</a>
-                        </li>
-                        <li class="nav-item"><a class="nav-link"
-                                href="https://docs.ai.lmuai.com">知识库API文档</a>
-                        </li>
-                        <li class="nav-item"><a class="nav-link" href="https://ai.lmuai.com/model/share">免费试用</a>
-                        </li>
-                    </ul>
-                </div>
-            </nav>
-        </div><!--banner section start-->
-        <div class="banner_section layout_padding">
-            <!-- 3D Background Canvas -->
-            <canvas id="three-canvas"
-                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;"></canvas>
-            <div class="container-fluid" style="position: relative; z-index: 2;">
-                <div id="banner_slider" class="carousel slide" data-ride="carousel">
-                    <div class="carousel-inner">
-                        <div class="carousel-item active">
-                            <div class="row">
-                                <div class="col-md-5">
-                                    <div class="banner_taital_main">
-                                        <h1 class="banner_taital">一个极简的 AI 内容创作平台</h1>
-                                        <p class="banner_section_desc">
-                                            面向 SEO/GEO 的 AI 写作、内容创作与 AI 文案工具，通过先进的 LLM 技术提升内容生产与办公效率。</p>
-                                        <div class="started_text"><a
-                                                href="https://ai.lmuai.com/model/share">免费试用</a></div>
-                                    </div>
-                                </div>
-                                <div class="col-md-7">
-                                    <div class="banner_img"><img src="images/banner-img.png" alt="企业级 AI 知识库平台" style="visibility:hidden;"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="row">
-                                <div class="col-md-5">
-                                    <div class="banner_taital_main">
-                                        <h1 class="banner_taital">Large Model Unified</h1>
-                                        <p class="banner_section_desc">
-                                            一个面向开发者和企业的统一大模型 API 网关，提供稳定的大模型 API 中转服务。</p>
-                                        <div class="started_text"><a
-                                                href="https://api.lmuai.com">立即接入</a></div>
-                                    </div>
-                                </div>
-                                <div class="col-md-7">
-                                    <div class="banner_img"><img src="images/banner-img-1.png" alt="统一大模型 API 网关" style="visibility:hidden;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <a class="carousel-control-prev" href="#banner_slider" role="button" data-slide="prev"><i
-                            class="fa fa-arrow-left"></i></a><a class="carousel-control-next" href="#banner_slider"
-                        role="button" data-slide="next"><i class="fa fa-arrow-right"></i></a>
-                </div>
-            </div>
-        </div><!--banner section end-->
-    </div><!--header section end--><!--about section start-->
-    <div class="about_section layout_padding">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-6">
-                    <h1 class="about_taital" id="features">支持各类AI大模型</h1>
-                    <p class="about_text">
-                        LMU 面向内容创作与 SEO/GEO（生成式引擎优化）场景，提供 AI 写作、内容创作、AI 文案等多种 AI 工具，并接入 Kimi、DeepSeek、通义千问（Qwen）、智谱GLM、MiniMax、豆包、文心一言等国产主流及开源私有化模型，满足您在内容创作、办公写作等不同场景下的需求。这些模型不仅拥有强大的计算能力，还能为企业提供智能化解决方案，提升内容生产效率和创新能力。
-                    </p>
-                    <div class="readmore_btn"><a href="https://ai.lmuai.com/model/share">免费试用</a></div>
-                </div>
-                <div class="col-md-6">
-                    <h1 class="about_taital_box">
-                        <div class="about_box">
-                            <div class="about_box_left">
-                                <div><img src="images/kimi-logo.png" alt="Kimi"></div>
-                                <h5 class="android_text">Kimi</h5>
-                                <h5 class="ios_text">更聪明</h5>
-                            </div>
-                            <div class="about_box_right">
-                                <div><img src="images/deepseek-logo.png" alt="DeepSeek"></div>
-                                <h5 class="android_text">DeepSeek</h5>
-                                <h5 class="ios_text">长内容</h5>
-                            </div>
-                        </div>
-                        <div class="about_box_2">
-                            <div class="about_box_left">
-                                <div><img src="images/MiniMax-logo.png" alt="MiniMax"></div>
-                                <h5 class="android_text">MiniMax</h5>
-                                <h5 class="ios_text">更平衡</h5>
-                            </div>
-                            <div class="about_box_right">
-                                <div><img src="images/icon-4.png" alt="数据分析"></div>
-                                <h5 class="android_text">LMU</h5>
-                                <h5 class="ios_text">更自由</h5>
-                            </div>
-                        </div>
-                    </h1>
-                </div>
-            </div>
-        </div>
-    </div><!--about section end--><!--apps section start-->
-    <div class="apps_section layout_padding">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="apps_img"><img src="images/app-img.png" alt="LMU AI 应用截图"></div>
-                </div>
-                <div class="col-md-6">
-                    <div class="apps_taital_main">
-                        <h1 class="apps_taital">简单的API集成</h1>
-                        <p class="apps_text">
-                            我们提供简洁的API设计，您只需访问一个API接口，就能轻松集成到企业微信、公众号、飞书等平台上。让您的工作流程更加高效便捷。</p>
-                        <div class="btn_main">
-                            <div class="started_bt"><a
-                                    href="https://docs.lmuai.com" target="_blank">模型 API 接入</a>
-                            </div>
-                            <div class="buy_bt active"><a href="https://docs.ai.lmuai.com" target="_blank">知识库 API 接入</a></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div><!--apps section end--><!--feature section start-->
-    <div class="feature_section layout_padding">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <h1 class="feature_taital">令人惊叹的功能</h1>
-                    <p class="feature_text">让您的AI应用在设计与性能上都达到最佳效果</p>
-                </div>
-            </div>
-            <div class="feature_section_2">
-                <div class="row">
-                    <div class="col-md-3">
-                        <div class="unlimited_text"><span><img src="images/icon-10.png" class="icon_4"></span>支持多种模型
-                        </div>
-                        <div class="unlimited_text"><span><img src="images/icon-5.png" class="icon_4"></span>企业级AI平台
-                        </div>
-                        <div class="unlimited_text"><span><img src="images/icon-6.png" class="icon_4"></span>生成式AI应用
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="feature_img"><img src="images/feature-img.png" alt="LMU AI 功能特性展示"></div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="unlimited_text_1">自动化数据处理<span><img src="images/icon-7.png" class="icon_5"></span>
-                        </div>
-                        <div class="unlimited_text_1">开放的API集成<span><img src="images/icon-8.png" class="icon_5"></span>
-                        </div>
-                        <div class="unlimited_text_1">私有化灵活部署<span><img src="images/icon-9.png" class="icon_5"></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html"><span class="bmark"><i></i></span>LMU AI</a>
+    <nav class="nav-m" aria-label="四大产品导航">
+      <a href="#p01"><i style="background:var(--api)"></i>LMU API</a>
+      <a href="#p02"><i style="background:var(--agent)"></i>LMU Agent</a>
+      <a href="#p03"><i style="background:#111"></i>Enterprise</a>
+      <a href="#p04"><i style="background:#6b7280"></i>Tools</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn" href="https://docs.lmuai.com" target="_blank" rel="noopener">文档</a>
+      <a class="btn btn-blk" href="https://api.lmuai.com/home">控制台 →</a>
     </div>
-    <!--feature section end-->
+  </div>
+</header>
 
-    <!--ecosystem section start-->
-    <div class="ecosystem_section layout_padding">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <h1 class="ecosystem_taital">我们的产品生态</h1>
-                    <p class="ecosystem_text">覆盖 AI 应用、API 服务、内测管理、量化投资与企业技术落地</p>
-                </div>
-            </div>
-            <div class="row ecosystem_cards" style="margin-top:40px;">
-                <!-- AI 知识库 -->
-                <div class="col-md-4 col-sm-6 ecosystem_col">
-                    <div class="eco_card">
-                        <div class="eco_icon"><i class="fa fa-magic"></i></div>
-                        <h4 class="eco_name">AI 知识库</h4>
-                        <p class="eco_desc">AI 写作与内容创作平台，提供 AI 文案、智能写作与企业知识库，支持 Kimi、DeepSeek、通义千问 等多种大模型，快速搭建专属 AI 助手。</p>
-                        <div class="eco_tag">已备案</div>
-                        <a href="https://ai.lmuai.com/model/share" target="_blank" class="eco_btn">免费试用</a>
-                    </div>
-                </div>
-                <!-- 大模型 API 网关 -->
-                <div class="col-md-4 col-sm-6 ecosystem_col">
-                    <div class="eco_card">
-                        <div class="eco_icon"><i class="fa fa-bolt"></i></div>
-                        <h4 class="eco_name">大模型 API 网关</h4>
-                        <p class="eco_desc">统一大模型 API 网关，一个接口聚合国产主流大模型，兼容 OpenAI 标准协议，独立密钥、按量计费，快速接入各类应用与 AI 编程工具。</p>
-                        <div class="eco_tag">即开即用</div>
-                        <a href="https://api.lmuai.com/home" target="_blank" class="eco_btn">立即开通</a>
-                    </div>
-                </div>
-                <!-- BetaFlow -->
-                <div class="col-md-4 col-sm-6 ecosystem_col">
-                    <div class="eco_card">
-                        <div class="eco_icon"><i class="fa fa-flask"></i></div>
-                        <h4 class="eco_name">软件内测管理</h4>
-                        <p class="eco_desc">AI 产品内测管理 SaaS，一行 SDK 集成，3 分钟完成部署，数据库独立，对原有项目零逻辑侵入。</p>
-                        <div class="eco_tag">SDK 接入</div>
-                        <a href="https://betaflow.fulitimes.com/" target="_blank" class="eco_btn">了解更多</a>
-                    </div>
-                </div>
-                <!-- 浮盘量化 -->
-                <div class="col-md-4 col-sm-6 ecosystem_col">
-                    <div class="eco_card">
-                        <div class="eco_icon"><i class="fa fa-cogs"></i></div>
-                        <h4 class="eco_name">AI量化策略</h4>
-                        <p class="eco_desc">基于 AI 的 A 股量化策略平台，智能选股、策略回测、实时信号推送，让投资决策更数据驱动。</p>
-                        <div class="eco_tag">量化投资</div>
-                        <a href="https://fupan.fulitimes.com/" target="_blank" class="eco_btn">进入平台</a>
-                    </div>
-                </div>
-                <!-- MacUnburden -->
-                <div class="col-md-4 col-sm-6 ecosystem_col">
-                    <div class="eco_card">
-                        <div class="eco_icon"><i class="fa fa-desktop"></i></div>
-                        <h4 class="eco_name">Mac 性能释放</h4>
-                        <p class="eco_desc">Mac 一键降温工具，找出并结束吃 CPU/GPU 的进程。每进程 GPU 占用实测、三级安全分级防误杀，原生轻量约 2MB，Apple Silicon 专属，个人免费。</p>
-                        <div class="eco_tag">免费</div>
-                        <a href="https://tools.lmuai.com/" target="_blank" class="eco_btn">立即下载</a>
-                    </div>
-                </div>
-                <!-- OpenClaw 技术落地 -->
-                <div class="col-md-4 col-sm-6 ecosystem_col">
-                    <div class="eco_card eco_card_cta">
-                        <div class="eco_icon"><i class="fa fa-server"></i></div>
-                        <h4 class="eco_name">OpenClaw 技术落地</h4>
-                        <p class="eco_desc">企业私有化 AI 部署服务，覆盖 AI 视频生成、图文电商、园区智慧运营等场景，提供定制化解决方案。</p>
-                        <div class="eco_tag">预约演示</div>
-                        <a href="contact.html" class="eco_btn">联系我们</a>
-                    </div>
-                </div>
-            </div>
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <canvas id="gravity" aria-hidden="true"></canvas>
+    <div class="hfade"></div>
+    <div class="hero-in">
+      <div class="idx-tag"><i></i><span>国家生成式 AI 服务备案 · BEIJING-LMUAI-20251201S0138</span></div>
+      <h1><span class="hl">统一国产大模型接口，</span><span class="hl">构筑企业级智能体底座。</span></h1>
+      <p class="hero-p">北京心彩未来科技有限公司研发运营。在极净克制的工程界面下，聚合大模型 API 网关、AI 知识库、企业定制软件交付与原生效率工具四大独立产品线。</p>
+      <div class="hero-btns">
+        <a class="btn btn-blk" href="https://api.lmuai.com/home">接入 API 网关 →</a>
+        <a class="btn" href="https://ai.lmuai.com/model/share">体验 AI 知识库</a>
+      </div>
+    </div>
+    <div class="tele">
+      <div class="tc"><span>NODE</span><b><i></i>BEIJING · DIRECT</b></div>
+      <div class="tc"><span>PROTOCOL</span><b>OPENAI-COMPATIBLE /V1</b></div>
+      <div class="tc"><span>MODELS</span><b>07 DOMESTIC FLAGSHIPS</b></div>
+      <div class="tc"><span>COMPLIANCE</span><b>ICP · MPS · GEN-AI</b></div>
+    </div>
+  </section>
+
+  <!-- PRODUCT 01: LMU API (Pure White + Cobalt) -->
+  <section id="p01" class="hall hall-white p01">
+    <div class="wrap">
+      <div class="hall-head">
+        <div>
+          <div class="p-kicker">
+            <span class="p-code">PRODUCT 01</span>
+            <span class="p-dom">api.lmuai.com</span>
+            <span class="p-aud">面向开发者与企业研发</span>
+          </div>
+          <h2>LMU API · 大模型统一网关</h2>
+          <p class="hall-sub">兼容 OpenAI 标准协议，一枚密钥调度 DeepSeek、Kimi、通义千问、智谱 GLM、MiniMax、豆包、文心一言七大国产模型。</p>
         </div>
-    </div><!--ecosystem section end-->
-
-    <!--testimonial section start-->
-    <div class="customer_section layout_padding">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-12">
-                    <h1 class="customer_taital">合作伙伴与特别鸣谢</h1>
-                </div>
-            </div>
+        <div class="hall-cta">
+          <a class="btn" href="https://docs.lmuai.com" target="_blank" rel="noopener">API 文档 ↗</a>
+          <a class="btn btn-blk" href="https://api.lmuai.com/home">立即开通 →</a>
         </div>
-        <div id="my_slider" class="carousel slide" data-ride="carousel">
-            <div class="carousel-inner">
-                <div class="carousel-item">
-                    <div class="customer_section_2">
-                        <div class="container">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="box_main">
-                                        <div class="customer_main">
-                                            <div class="customer_left">
-                                                <div class="customer_img"><img src="images/customer-img.png" alt="客户评价">
-                                                </div>
-                                            </div>
-                                            <div class="customer_right">
-                                                <h3 class="customer_name">英伟达<span class="quick_icon"><img
-                                                            src="images/quick-icon.png" alt="快速引用"></span></h3>
-                                                <p class="enim_text">作为全球领先的图形处理器和人工智能公司，英伟达通过初创企业扶持计划，助力LMU
-                                                    AI加速创新。英伟达为LMU AI提供技术支持、市场资源和战略合作，帮助LMU
-                                                    AI在人工智能和深度学习领域取得突破性进展，推动科技的发展与变革。</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="carousel-item active">
-                    <div class="customer_section_2">
-                        <div class="container">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="box_main">
-                                        <div class="customer_main">
-                                            <div class="customer_left">
-                                                <div class="customer_img"><img src="images/customer-1-img.png"
-                                                        alt="客户头像"></div>
-                                            </div>
-                                            <div class="customer_right">
-                                                <h3 class="customer_name">中国电信<span class="quick_icon"><img
-                                                            src="images/quick-icon.png" alt="快速引用"></span></h3>
-                                                <p class="enim_text">作为领先的网络服务和云计算服务提供商，中国电信为LMU
-                                                    AI提供低成本、免费的大模型算力云主机，确保LMU AI的高效运行。基于此，中国电信与LMU
-                                                    AI建立了深度合作关系，提供深度定制服务，共同推动AI技术的发展与应用。</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="carousel-item">
-                    <div class="customer_section_2">
-                        <div class="container">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="box_main">
-                                        <div class="customer_main">
-                                            <div class="customer_left">
-                                                <div class="customer_img"><img src="images/customer-2-img.png"
-                                                        alt="客户头像"></div>
-                                            </div>
-                                            <div class="customer_right">
-                                                <h3 class="customer_name">华为鸿蒙<span class="quick_icon"><img
-                                                            src="images/quick-icon.png" alt="快速引用"></span></h3>
-                                                <p class="enim_text">LMU
-                                                    AI优先适配了鸿蒙最新的Next系统的AI助手，旨在为用户提供智能化的服务和体验。通过与华为鸿蒙系统的深度整合，LMU
-                                                    AI充分发挥系统的优势，实现更高效、更智能的运行。我们将与华为鸿蒙系统紧密合作，共同推动人工智能技术在移动平台上的应用与发展。</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <a class="carousel-control-prev" href="#my_slider" role="button" data-slide="prev"><i
-                    class="fa fa-arrow-left"></i></a><a class="carousel-control-next" href="#my_slider" role="button"
-                data-slide="next"><i class="fa fa-arrow-right"></i></a>
+      </div>
+
+      <div class="msw" role="tablist">
+        <button class="mb active" data-m="deepseek-r1" type="button">DeepSeek-R1</button>
+        <button class="mb" data-m="kimi-k2" type="button">Kimi-K2</button>
+        <button class="mb" data-m="qwen-max" type="button">Qwen-Max</button>
+        <button class="mb" data-m="glm-4" type="button">GLM-4</button>
+        <button class="mb" data-m="minimax" type="button">MiniMax</button>
+      </div>
+      <div class="topo">
+        <svg viewBox="0 0 980 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LMU API 路由拓扑">
+          <path d="M 190 110 L 330 110" fill="none" stroke="#1d4ed8" stroke-width="2.5" class="flow-on"/>
+          <path id="br-deepseek-r1" d="M 590 110 C 660 110,670 26,740 26" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+          <path id="br-kimi-k2"     d="M 590 110 C 660 110,670 68,740 68" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+          <path id="br-qwen-max"    d="M 590 110 L 740 110" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+          <path id="br-glm-4"       d="M 590 110 C 660 110,670 152,740 152" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+          <path id="br-minimax"     d="M 590 110 C 660 110,670 194,740 194" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+          <rect x="20" y="72" width="170" height="76" fill="#fff" stroke="#0a0b0e" stroke-width="1.5"/>
+          <text x="105" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#0a0b0e">业务后端 / IDE</text>
+          <text x="105" y="124" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" fill="#6b7280">OpenAI SDK</text>
+          <rect x="330" y="62" width="260" height="96" fill="#0a0b0e"/>
+          <text x="460" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">api.lmuai.com/v1</text>
+          <text x="460" y="122" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" fill="#9ca3af">鉴权 · 限额 · 审计 · 按量</text>
+          <text x="460" y="142" text-anchor="middle" font-size="10.5" font-family="ui-monospace,monospace" fill="#60a5fa">BEIJING DIRECT</text>
+          <g id="nd-deepseek-r1"><rect x="740" y="8" width="215" height="36" fill="#fff" stroke="#cbd5e1"/><text x="756" y="30" font-size="12.5" font-weight="700">DeepSeek-R1</text><text x="938" y="30" text-anchor="end" font-size="11" fill="#6b7280">推理</text></g>
+          <g id="nd-kimi-k2"><rect x="740" y="50" width="215" height="36" fill="#fff" stroke="#cbd5e1"/><text x="756" y="72" font-size="12.5" font-weight="700">Kimi-K2</text><text x="938" y="72" text-anchor="end" font-size="11" fill="#6b7280">长文</text></g>
+          <g id="nd-qwen-max"><rect x="740" y="92" width="215" height="36" fill="#fff" stroke="#cbd5e1"/><text x="756" y="114" font-size="12.5" font-weight="700">Qwen-Max</text><text x="938" y="114" text-anchor="end" font-size="11" fill="#6b7280">均衡</text></g>
+          <g id="nd-glm-4"><rect x="740" y="134" width="215" height="36" fill="#fff" stroke="#cbd5e1"/><text x="756" y="156" font-size="12.5" font-weight="700">GLM-4</text><text x="938" y="156" text-anchor="end" font-size="11" fill="#6b7280">工具</text></g>
+          <g id="nd-minimax"><rect x="740" y="176" width="215" height="36" fill="#fff" stroke="#cbd5e1"/><text x="756" y="198" font-size="12.5" font-weight="700">MiniMax</text><text x="938" y="198" text-anchor="end" font-size="11" fill="#6b7280">高并发</text></g>
+        </svg>
+      </div>
+      <div class="api-grid">
+        <div class="api-kv" id="apiKV"></div>
+        <div class="api-code"><pre id="apiCode"></pre></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT 02: LMU Agent (Soft Fog + Deep Teal!) -->
+  <section id="p02" class="hall hall-fog">
+    <div class="wrap">
+      <div class="hall-head">
+        <div>
+          <div class="p-kicker">
+            <span class="p-code teal">PRODUCT 02</span>
+            <span class="p-dom">ai.lmuai.com</span>
+            <span class="p-aud">面向内容增长与企业知识管理 · 备案 Beijing-LMUAI-20251201S0138</span>
+          </div>
+          <h2>LMU Agent · 知识库与 SEO/GEO 平台</h2>
+          <p class="hall-sub">零代码搭建企业专属 AI 助手，将私有资料转化为可溯源问答与可发布 SEO / GEO 内容，一键接入企微、飞书与公众号。</p>
         </div>
-    </div><!--testimonial section end--><!--download section start-->
-    <div class="download_section layout_padding">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <h1 class="download_taital">在线体验我们最新的AI助手</h1>
-                    <div class="download_bt"><a href="https://ai.lmuai.com/model/share">开始体验</a></div>
-                </div>
-            </div>
+        <div class="hall-cta">
+          <a class="btn" href="https://docs.ai.lmuai.com" target="_blank" rel="noopener">知识库文档 ↗</a>
+          <a class="btn btn-teal" href="https://ai.lmuai.com/model/share">免费试用 →</a>
         </div>
-    </div><!--download section end--><!--footer section start-->
-    <div class="footer_section layout_padding">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="footer_logo"><img src="images/logo.png" alt="LMU.AI Logo"></div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-3 col-sm-6">
-                    <h3 class="useful_text">关于</h3>
-                    <p class="footer_text">北京心彩未来科技有限公司整合多种AI模型，轻松创建和管理您的私有数据，提升业务竞争力。已通过国家生成式人工智能服务备案。</p>
-                </div>
-                <div class="col-lg-3 col-sm-6">
-                    <h3 class="useful_text">Apps</h3>
-                    <div class="footer_menu">
-                        <ul>
-                            <li><a href="https://ai.lmuai.com/chat?modelId=6475b0c9a2f71ceba41c5134">智能助手</a></li>
-                            <li><a href="https://api.lmuai.com/home" target="_blank">大模型 API 网关</a></li>
-                            <li><a href="https://betaflow.fulitimes.com/" target="_blank">软件内测管理</a></li>
-                            <li><a href="https://fupan.fulitimes.com/" target="_blank">AI量化策略</a></li>
-                            <li><a href="https://tools.lmuai.com/" target="_blank">Mac 性能释放</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-sm-6">
-                    <h1 class="useful_text">联系我们</h1>
-                    <div class="location_text">
-                        <ul>
-                            <li><a href="#"><i class="fa fa-phone" aria-hidden="true"></i><span
-                                        class="padding_left_10">+86 18599001010</span></a>
-                            </li>
-                            <li><a href="#"><i class="fa fa-envelope" aria-hidden="true"></i><span
-                                        class="padding_left_10">noreply@fulitimes.com</span></a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="qr_codes_section" style="margin-top: 40px;">
-                        <div class="row">
-                            <div class="col-6">
-                                <div class="qr_code_item"
-                                    style="text-align: center; margin-bottom: 15px; margin-top: 20px;">
-                                    <img src="images/wechat-official-qr.png" alt="公众号二维码" style="width: 80px; height: 80px; border: 2px solid
-                                 #fff; border-radius: 5px; background-color:
-                                 #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-                                    <p style="color: #fff; font-size: 12px; margin-top: 5px;">关注公众号</p>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <div class="qr_code_item"
-                                    style="text-align: center; margin-bottom: 15px; margin-top: 20px;">
-                                    <img src="images/sales-wechat-qr.png" alt="销售微信二维码" style="width: 80px; height: 80px; border: 2px solid #fff;
-                                 border-radius: 5px; background-color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-                                    <p style="color: #fff; font-size: 12px; margin-top: 5px;">联系销售</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-sm-6">
-                    <h1 class="useful_text">其他</h1>
-                    <div class="form-group">
-                        <div class="footer_menu">
-                            <ul>
-                                <li>
-                                    <a
-                                        href="https://docs.ai.lmuai.com">API文档</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </div>
+
+      <div class="rag-tabs" role="tablist">
+        <button class="rt active" data-r="seo" type="button">SEO / GEO 内容增长</button>
+        <button class="rt" data-r="kb" type="button">企业私有客服问答</button>
+        <button class="rt" data-r="oa" type="button">企微 / 飞书 / 公众号集成</button>
+      </div>
+      <div class="pipe3" id="pipe3"></div>
+    </div>
+  </section>
+
+  <!-- PRODUCT 03: LMU Enterprise (Dark Reversal Hall!) -->
+  <section id="p03" class="hall hall-dark">
+    <div class="wrap">
+      <div class="hall-head">
+        <div>
+          <div class="p-kicker">
+            <span class="p-code sil">PRODUCT 03</span>
+            <span class="p-dom">政企与中大型团队专属</span>
+            <span class="p-aud">需求到上线 · 端到端完整软件交付</span>
+          </div>
+          <h2>LMU Enterprise · 企业定制软件开发与交付</h2>
+          <p class="hall-sub">围绕企业真实业务流程，提供从需求梳理、架构研发、联调测试到私有化部署运维的完整软件交付，按里程碑验收、交付即可稳定运行。</p>
         </div>
-    </div><!--footer section end--><!--copyright section start-->
-    <div class="copyright_section">
-        <div class="container">
-            <div class="copyright_wrap">
-                <div class="copyright_row">
-                    <span class="copyright_owner">Copyright&copy;2024 LMU.AI Inc</span>
-                </div>
-                <div class="copyright_beian">
-                    <a target="_blank" href="https://beian.miit.gov.cn/" title="京ICP备2020034311号-7">京ICP备2020034311号-7</a>
-                    <a target="_blank" href="https://beian.mps.gov.cn/#/query/webSearch?code=11010602202500" title="京公网安备11010602202500号">京公网安备11010602202500号</a>
-                    <span>人工智能服务备案号：Beijing-LMUAI-20251201S0138</span>
-                                        <div class="footer_legal_links">
-                                            <a href="terms.html">用户服务协议</a>
-                                            <a href="privacy.html">隐私政策</a>
-                                            <a href="minors.html">未成年人使用条款</a>
-                                            <a href="refund.html">退款说明</a>
-                                            <a href="cookies.html">Cookie 说明</a>
-                                        </div>
-                </div>
-            </div>
+        <div class="hall-cta">
+          <a class="btn btn-w" href="contact.html">预约项目沟通 →</a>
         </div>
-    </div><!--copyright section end--><!--Javascript files-->
-    <script src="js/jquery.min.js"></script>
-    <script src="js/popper.min.js"></script>
-    <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/jquery-3.0.0.min.js"></script>
-    <script src="js/plugin.js"></script><!--sidebar-->
-    <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
-    <script src="js/custom.js"></script>
-    <script>document.getElementById('scrollToFeatures').addEventListener('click', function (event) {
-            event.preventDefault()
-            document.getElementById('features').scrollIntoView({ behavior: 'smooth' })
-        })</script>
+      </div>
 
-    <!-- 3D Particle System Script -->
-    <script>
-        // AI神经网络粒子系统 —— 与背景暖色调融合，体现AI主题
-        class ParticleSystem {
-            constructor() {
-                this.canvas = document.getElementById('three-canvas');
-                this.scene = new THREE.Scene();
-                this.camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-                this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, alpha: true, antialias: true });
-                this.particleCount = 80;
-                this.mouse = { x: 0, y: 0 };
-                this.time = 0;
+      <div class="ent-tabs" role="tablist">
+        <button class="et active" data-e="video" type="button"><span>DELIVERY 01</span>AI 业务系统定制开发</button>
+        <button class="et" data-e="ecom" type="button"><span>DELIVERY 02</span>图文电商与营销系统交付</button>
+        <button class="et" data-e="park" type="button"><span>DELIVERY 03</span>园区与企业专有化系统</button>
+      </div>
+      <div class="ent-panel" id="entPanel"></div>
+    </div>
+  </section>
 
-                this.init();
-            }
+  <!-- PRODUCT 04: LMU Tools (Pure White Hardware Utility!) -->
+  <section id="p04" class="hall hall-white p04">
+    <div class="wrap">
+      <div class="hall-head">
+        <div>
+          <div class="p-kicker">
+            <span class="p-code char">PRODUCT 04</span>
+            <span class="p-dom">tools.lmuai.com</span>
+            <span class="p-aud">面向个人与创作者 · 免费开源精神</span>
+          </div>
+          <h2>LMU Tools · Mac 性能释放</h2>
+          <p class="hall-sub">Apple Silicon 专属一键降温工具，实时监测每进程 CPU / GPU 占用，原生体积约 2MB，个人完全免费。</p>
+        </div>
+        <div class="hall-cta">
+          <a class="btn btn-blk" href="https://tools.lmuai.com/" target="_blank" rel="noopener">立即下载 ↗</a>
+        </div>
+      </div>
 
-            init() {
-                this.renderer.setSize(window.innerWidth, window.innerHeight);
-                this.renderer.setClearColor(0x000000, 0);
-                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-                this.camera.position.z = 120;
+      <div class="tool-grid">
+        <div class="mac-dash">
+          <div class="md-top">
+            <b id="mdStatus">SYSTEM LOAD · 偏高（点击右侧一键降温）</b>
+            <button class="btn btn-blk" id="coolBtn" type="button" style="padding:6px 14px;font-size:12px">模拟一键降温</button>
+          </div>
+          <div id="procList"></div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 10px;font-size:24px;letter-spacing:-.02em">轻量、安全、不误杀</h3>
+          <p style="margin:0;color:var(--ink2);font-size:14.8px;line-height:1.75">精准识别后台异常吃 GPU 与 CPU 的高负载进程，通过三级安全分级保护系统核心进程，让笔记本瞬间恢复安静流畅。</p>
+          <div class="t-specs">
+            <div><span>应用体积</span><b>约 2 MB 原生</b></div>
+            <div><span>芯片适配</span><b>Apple Silicon</b></div>
+            <div><span>安全保护</span><b>三级分级防误杀</b></div>
+            <div><span>授权方式</span><b>个人永久免费</b></div>
+          </div>
+          <a class="btn" href="https://tools.lmuai.com/" target="_blank" rel="noopener">前往 tools.lmuai.com ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-                this.createParticles();
-                this.createConnections();
-                this.addEventListeners();
-                this.animate();
-            }
+  <!-- Strategic Partners -->
+  <section class="hall hall-white" style="padding:72px 0;border-bottom:none">
+    <div class="wrap">
+      <div style="font:700 11.5px var(--mono);letter-spacing:.14em;color:var(--muted);margin-bottom:26px">STRATEGIC PARTNERS · 战略生态伙伴</div>
+      <div class="pts">
+        <div class="pt"><span>NVIDIA INCEPTION</span><h3>英伟达</h3><p>通过初创企业扶持计划提供技术支持、市场资源与战略合作。</p></div>
+        <div class="pt"><span>CHINA TELECOM</span><h3>中国电信</h3><p>提供大模型算力云主机支持与深度定制服务，保障国内稳定运行。</p></div>
+        <div class="pt"><span>HARMONYOS NEXT</span><h3>华为鸿蒙</h3><p>优先适配最新系统级 AI 助手，推动智能化能力与终端生态整合。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
 
-            createParticles() {
-                const geometry = new THREE.BufferGeometry();
-                const positions = new Float32Array(this.particleCount * 3);
-                const colors = new Float32Array(this.particleCount * 3);
-                const sizes = new Float32Array(this.particleCount);
-                const velocities = [];
-                const phases = [];
+<footer>
+  <div class="wrap">
+    <div class="ft-g">
+      <div>
+        <div class="brand" style="margin-bottom:12px"><span class="bmark"><i></i></span>LMU AI</div>
+        <p style="margin:0 0 14px;color:var(--muted);font-size:13.5px;max-width:340px">北京心彩未来科技有限公司整合多种国产主流 AI 模型，运营 API 网关、智能体平台、企业定制软件开发与交付及效率工具四条独立产品线。</p>
+        <div class="ft-qrs">
+          <div class="ft-qr"><img src="images/wechat-official-qr.png" alt="微信公众号二维码"><span>公众号</span></div>
+          <div class="ft-qr"><img src="images/sales-wechat-qr.png" alt="微信客服二维码"><span>联系销售</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="ft-h">Products</div>
+        <ul class="ft-ul">
+          <li><a href="https://api.lmuai.com/home">LMU API · 大模型网关</a></li>
+          <li><a href="https://ai.lmuai.com/model/share">LMU Agent · 知识库</a></li>
+          <li><a href="contact.html">LMU Enterprise · 定制软件交付</a></li>
+          <li><a href="https://tools.lmuai.com/">LMU Tools · Mac 工具</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-h">Documentation</div>
+        <ul class="ft-ul">
+          <li><a href="https://docs.lmuai.com" target="_blank" rel="noopener">模型 API 文档</a></li>
+          <li><a href="https://docs.ai.lmuai.com" target="_blank" rel="noopener">知识库 API 文档</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+          <li><a href="tel:18599001010">+86 18599001010</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-h">More</div>
+        <ul class="ft-ul">
+          <li><a href="contact.html">微信公众号</a></li>
+          <li><a href="contact.html">预约项目沟通</a></li>
+          <li><a href="https://betaflow.fulitimes.com/" target="_blank" rel="noopener" style="color:var(--dim)">关联：软件内测管理</a></li>
+          <li><a href="https://fupan.fulitimes.com/" target="_blank" rel="noopener" style="color:var(--dim)">关联：AI 量化策略</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <div>
+        © 2027 北京心彩未来科技有限公司 ·
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2020034311号-7</a> ·
+        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=11010602202500" target="_blank" rel="noopener">京公网安备11010602202500号</a> ·
+        人工智能服务备案号：Beijing-LMUAI-20251201S0138
+      </div>
+      <div class="ft-links">
+        <a href="terms.html">用户服务协议</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="minors.html">未成年人条款</a>
+        <a href="refund.html">退款说明</a>
+        <a href="cookies.html">Cookie 说明</a>
+      </div>
+    </div>
+  </div>
+</footer>
 
-                for (let i = 0; i < this.particleCount; i++) {
-                    // 分布在横向宽、纵向适中的区域
-                    positions[i * 3] = (Math.random() - 0.5) * 220;
-                    positions[i * 3 + 1] = (Math.random() - 0.5) * 90;
-                    positions[i * 3 + 2] = (Math.random() - 0.5) * 40;
-
-                    // 配色：暖白 / 淡金 / 浅橙，与背景暖色调融合
-                    const t = Math.random();
-                    if (t < 0.45) {
-                        // 暖白色（主体，最多）
-                        colors[i * 3] = 1.0;
-                        colors[i * 3 + 1] = 0.95;
-                        colors[i * 3 + 2] = 0.88;
-                    } else if (t < 0.75) {
-                        // 淡金橙色
-                        colors[i * 3] = 1.0;
-                        colors[i * 3 + 1] = 0.75;
-                        colors[i * 3 + 2] = 0.45;
-                    } else {
-                        // 柔和珊瑚红（与主题色 #f75b59 呼应）
-                        colors[i * 3] = 0.97;
-                        colors[i * 3 + 1] = 0.45;
-                        colors[i * 3 + 2] = 0.42;
-                    }
-
-                    // 粒子大小：大小不一，层次更丰富
-                    sizes[i] = 1.5 + Math.random() * 2.5;
-
-                    // 极慢的漂浮速度，避免突兀感
-                    velocities.push({
-                        x: (Math.random() - 0.5) * 0.012,
-                        y: (Math.random() - 0.5) * 0.008,
-                        z: (Math.random() - 0.5) * 0.005
-                    });
-
-                    // 每个粒子独立的呼吸相位
-                    phases.push(Math.random() * Math.PI * 2);
-                }
-
-                geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-                geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-                const material = new THREE.PointsMaterial({
-                    size: 2.2,
-                    vertexColors: true,
-                    transparent: true,
-                    opacity: 0.55,          // 整体偏透明，不抢眼
-                    blending: THREE.AdditiveBlending,
-                    depthWrite: false,
-                });
-
-                this.particleSystem = new THREE.Points(geometry, material);
-                this.scene.add(this.particleSystem);
-                this.velocities = velocities;
-                this.phases = phases;
-            }
-
-            createConnections() {
-                const lineGeometry = new THREE.BufferGeometry();
-                // 连线用极淡的暖白，若隐若现，体现神经网络
-                const lineMaterial = new THREE.LineBasicMaterial({
-                    color: 0xfff0e0,
-                    transparent: true,
-                    opacity: 0.12,
-                    blending: THREE.AdditiveBlending,
-                    depthWrite: false,
-                });
-
-                this.lineSystem = new THREE.LineSegments(lineGeometry, lineMaterial);
-                this.scene.add(this.lineSystem);
-            }
-
-            updateConnections() {
-                const positions = this.particleSystem.geometry.attributes.position.array;
-                const linePositions = [];
-                const maxDist = 38; // 缩短连线距离，只连近邻，更像局部神经网络
-
-                for (let i = 0; i < this.particleCount; i++) {
-                    let links = 0;
-                    for (let j = i + 1; j < this.particleCount; j++) {
-                        if (links >= 3) break; // 每个节点最多连3条线，避免过于密集
-                        const dx = positions[i * 3] - positions[j * 3];
-                        const dy = positions[i * 3 + 1] - positions[j * 3 + 1];
-                        const dz = positions[i * 3 + 2] - positions[j * 3 + 2];
-                        const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-                        if (dist < maxDist) {
-                            linePositions.push(
-                                positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2],
-                                positions[j * 3], positions[j * 3 + 1], positions[j * 3 + 2]
-                            );
-                            links++;
-                        }
-                    }
-                }
-
-                this.lineSystem.geometry.setAttribute('position',
-                    new THREE.BufferAttribute(new Float32Array(linePositions), 3));
-            }
-
-            addEventListeners() {
-                window.addEventListener('mousemove', (e) => {
-                    this.mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-                    this.mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-                });
-
-                window.addEventListener('resize', () => {
-                    this.camera.aspect = window.innerWidth / window.innerHeight;
-                    this.camera.updateProjectionMatrix();
-                    this.renderer.setSize(window.innerWidth, window.innerHeight);
-                });
-            }
-
-            animate() {
-                requestAnimationFrame(() => this.animate());
-                this.time += 0.008;
-
-                const positions = this.particleSystem.geometry.attributes.position.array;
-
-                for (let i = 0; i < this.particleCount; i++) {
-                    // 基础漂浮
-                    positions[i * 3] += this.velocities[i].x;
-                    positions[i * 3 + 1] += this.velocities[i].y;
-                    positions[i * 3 + 2] += this.velocities[i].z;
-
-                    // 加入正弦波动，让粒子像在"呼吸"
-                    positions[i * 3 + 1] += Math.sin(this.time + this.phases[i]) * 0.004;
-
-                    // 边界软回弹（回到区域内）
-                    if (positions[i * 3] > 110 || positions[i * 3] < -110) this.velocities[i].x *= -1;
-                    if (positions[i * 3 + 1] > 45 || positions[i * 3 + 1] < -45) this.velocities[i].y *= -1;
-                    if (positions[i * 3 + 2] > 20 || positions[i * 3 + 2] < -20) this.velocities[i].z *= -1;
-
-                    // 鼠标轻微排斥（不是吸引），距离远才有效，感觉自然
-                    const mX = this.mouse.x * 110;
-                    const mY = this.mouse.y * 45;
-                    const dx = positions[i * 3] - mX;
-                    const dy = positions[i * 3 + 1] - mY;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 25 && dist > 0.1) {
-                        const repel = (25 - dist) / 25 * 0.015;
-                        positions[i * 3] += (dx / dist) * repel;
-                        positions[i * 3 + 1] += (dy / dist) * repel;
-                    }
-                }
-
-                this.particleSystem.geometry.attributes.position.needsUpdate = true;
-
-                // 整体极缓慢漂移，无旋转（旋转感很突兀）
-                this.particleSystem.position.x = Math.sin(this.time * 0.05) * 1.5;
-                this.lineSystem.position.x = this.particleSystem.position.x;
-
-                this.updateConnections();
-                this.renderer.render(this.scene, this.camera);
-            }
-        }
-
-        // 页面加载完成后初始化粒子系统
-        window.addEventListener('load', () => {
-            // 确保banner区域存在后再初始化
-            const bannerSection = document.querySelector('.banner_section');
-            if (bannerSection) {
-                new ParticleSystem();
-            }
-
-            // 初始化滚动触发动画
-            initScrollAnimations();
-        });
-
-        // 滚动触发动画系统
-        function initScrollAnimations() {
-            // 检查GSAP是否加载
-            if (typeof gsap === 'undefined') {
-                console.log('GSAP not loaded, skipping scroll animations');
-                return;
-            }
-
-            // 注册ScrollTrigger插件
-            if (typeof ScrollTrigger !== 'undefined') {
-                gsap.registerPlugin(ScrollTrigger);
-            } else {
-                console.log('ScrollTrigger not loaded, using basic animations');
-            }
-
-            // 为about区域的卡片添加3D入场动画
-            const aboutBoxes = document.querySelectorAll('.about_box_left, .about_box_right');
-            aboutBoxes.forEach((box, index) => {
-                gsap.set(box, {
-                    opacity: 0,
-                    y: 50,
-                    rotationX: -15,
-                    transformPerspective: 1000
-                });
-
-                gsap.to(box, {
-                    opacity: 1,
-                    y: 0,
-                    rotationX: 0,
-                    duration: 1,
-                    delay: index * 0.2,
-                    ease: "power3.out",
-                    scrollTrigger: {
-                        trigger: box,
-                        start: "top 80%",
-                        toggleActions: "play none none reverse"
-                    }
-                });
-            });
-
-            // 为标题添加发光动画
-            const titles = document.querySelectorAll('.about_taital, .apps_taital, .feature_taital');
-            titles.forEach(title => {
-                gsap.to(title, {
-                    textShadow: "0 0 20px rgba(0, 255, 255, 0.8)",
-                    duration: 2,
-                    repeat: -1,
-                    yoyo: true,
-                    ease: "power2.inOut",
-                    scrollTrigger: {
-                        trigger: title,
-                        start: "top 70%",
-                        toggleActions: "play none none reverse"
-                    }
-                });
-            });
-
-            // 为按钮添加悬浮效果
-            const buttons = document.querySelectorAll('.readmore_btn a, .started_bt a, .buy_bt a');
-            buttons.forEach(button => {
-                button.addEventListener('mouseenter', () => {
-                    gsap.to(button, {
-                        y: -5,
-                        boxShadow: "0 10px 25px rgba(0, 255, 255, 0.3)",
-                        duration: 0.3,
-                        ease: "power2.out"
-                    });
-                });
-
-                button.addEventListener('mouseleave', () => {
-                    gsap.to(button, {
-                        y: 0,
-                        boxShadow: "0 0 0 rgba(0, 255, 255, 0)",
-                        duration: 0.3,
-                        ease: "power2.out"
-                    });
-                });
-            });
-        }
-    </script>
-
-    <!-- JSON-LD 结构化数据 (SEO / GEO) -->
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "LMU AI",
-  "alternateName": ["LMU AI", "LMU.AI"],
-  "url": "https://lmuai.com",
-  "logo": "https://lmuai.com/images/logo.png",
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": "+86-185-9900-1010",
-    "email": "noreply@fulitimes.com",
-    "contactType": "sales",
-    "availableLanguage": "Chinese"
+<script>
+/* 1. White 3D Gravity Particle Sphere */
+(function(){
+  const cv = document.getElementById('gravity');
+  const ctx = cv.getContext('2d');
+  let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let mx = 0, my = 0, pxC = -9999, pyC = -9999, t = 0;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = 165, pts = [], golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = golden * i;
+    pts.push({ x: Math.cos(th) * r, y, z: Math.sin(th) * r, hot: i % 16 === 0 });
   }
-}
-</script>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "LMU AI AI工具与内容创作平台",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web",
-  "description": "面向内容创作与 SEO/GEO（生成式引擎优化）的 AI 工具平台，提供 AI 写作、内容创作、AI 文案与智能助手等多种 AI 工具，支持 Kimi、DeepSeek、通义千问 等多种大模型。",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "CNY",
-    "description": "免费试用"
-  },
-  "provider": { "@type": "Organization", "name": "LMU AI" }
-}
-</script>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "LMU AI 支持哪些大模型？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "支持 Kimi、DeepSeek、通义千问、智谱GLM、MiniMax、豆包、文心一言 等国产主流大模型。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "LMU AI 是否通过了国家生成式AI备案？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "是的，LMU AI 已通过国家生成式人工智能服务备案，备案号：Beijing-LMUAI-20251201S0138。"
-      }
+  const edges = [];
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+    const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y, dz = pts[i].z - pts[j].z;
+    if (dx*dx + dy*dy + dz*dz < 0.21) edges.push([i, j]);
+  }
+  function resize() {
+    const r = cv.parentElement.getBoundingClientRect();
+    w = r.width; h = r.height; cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  new ResizeObserver(resize).observe(cv.parentElement);
+  cv.parentElement.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect();
+    pxC = e.clientX - r.left; pyC = e.clientY - r.top;
+    mx = (pxC / r.width - 0.5) * 0.5; my = (pyC / r.height - 0.5) * 0.4;
+  }, { passive: true });
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const cx = w > 900 ? w * 0.75 : w * 0.55, cy = h * 0.48, rad = Math.min(w, h) * 0.44;
+    const ry = t * 0.14 + mx, rx = 0.25 + my;
+    const cyr = Math.cos(ry), syr = Math.sin(ry), cxr = Math.cos(rx), sxr = Math.sin(rx);
+    const proj = pts.map(p => {
+      const x1 = p.x * cyr - p.z * syr, z1 = p.x * syr + p.z * cyr;
+      const y2 = p.y * cxr - z1 * sxr, z2 = p.y * sxr + z1 * cxr;
+      const s = 1 / (1 - z2 * 0.24);
+      let x = cx + x1 * rad * s, y = cy + y2 * rad * s;
+      const dx = x - pxC, dy = y - pyC, d = Math.hypot(dx, dy);
+      if (d < 110 && d > 1) { const f = (1 - d / 110) * 16; x += dx / d * f; y += dy / d * f; }
+      return { x, y, z: z2, hot: p.hot };
+    });
+    ctx.lineWidth = 0.75;
+    for (const [a, b] of edges) {
+      const pa = proj[a], pb = proj[b], d = (pa.z + pb.z) * 0.5;
+      const al = Math.max(0.05, Math.min(0.24, (d + 1) * 0.12));
+      ctx.strokeStyle = (pa.hot || pb.hot) && d > 0.15 ? `rgba(29,78,216,${al * 1.9})` : `rgba(10,11,14,${al})`;
+      ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
     }
-  ]
+    for (const p of proj) {
+      ctx.fillStyle = p.hot && p.z > -0.15 ? '#1d4ed8' : `rgba(10,11,14,${Math.max(0.15, (p.z + 1) * 0.4)})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.hot ? 3 : 1.7, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!reduced) { t += 0.013; requestAnimationFrame(draw); }
+  }
+  resize(); draw();
+})();
+
+/* 2. LMU API Topology */
+const MI = {
+  'deepseek-r1': { role: '推理 / 代码', lat: '310 ms', bill: '按量计费', proto: 'OpenAI 兼容' },
+  'kimi-k2':     { role: '长文 / 阅读', lat: '260 ms', bill: '按量计费', proto: 'OpenAI 兼容' },
+  'qwen-max':    { role: '中文 / 均衡', lat: '220 ms', bill: '按量计费', proto: 'OpenAI 兼容' },
+  'glm-4':       { role: '工具 / 智能体', lat: '240 ms', bill: '按量计费', proto: 'OpenAI 兼容' },
+  'minimax':     { role: '高并发 / 对话', lat: '280 ms', bill: '按量计费', proto: 'OpenAI 兼容' }
+};
+function setM(k) {
+  document.querySelectorAll('.mb').forEach(b => b.classList.toggle('active', b.dataset.m === k));
+  Object.keys(MI).forEach(id => {
+    const br = document.getElementById('br-' + id), nd = document.getElementById('nd-' + id);
+    const on = id === k;
+    br.setAttribute('stroke', on ? '#1d4ed8' : '#cbd5e1');
+    br.setAttribute('stroke-width', on ? '3' : '1.6');
+    br.classList.toggle('flow-on', on);
+    nd.querySelector('rect').setAttribute('stroke', on ? '#1d4ed8' : '#cbd5e1');
+    nd.querySelector('rect').setAttribute('fill', on ? '#eff6ff' : '#fff');
+  });
+  const m = MI[k];
+  document.getElementById('apiKV').innerHTML = `
+    <div class="kv"><span>模型定位</span><b>${m.role}</b></div>
+    <div class="kv"><span>国内首字参考</span><b>${m.lat}</b></div>
+    <div class="kv"><span>兼容协议</span><b>${m.proto}</b></div>
+    <div class="kv"><span>结算方式</span><b>${m.bill}</b></div>`;
+  document.getElementById('apiCode').textContent =
+`from openai import OpenAI
+client = OpenAI(api_key="sk-lmu-...", base_url="https://api.lmuai.com/v1")
+res = client.chat.completions.create(
+    model="${k}",
+    messages=[{"role": "user", "content": "输出接口接入示例"}]
+)`;
 }
+setM('deepseek-r1');
+
+/* 3. LMU Agent RAG */
+const RG = {
+  seo: { d: [['产品白皮书.pdf', '128 页'], ['常见问题库.md', '46 条'], ['行业术语表.docx', '18 KB']], h: [['§4.2 架构说明', '96%'], ['FAQ #12 计费', '92%'], ['GEO 规范', '88%']], t: 'SEO / GEO 结构化长文', p: '依据企业真实文档产出可发布内容<span class="cite">[1]</span>，事实与参数附出处角标<span class="cite">[2]</span>。' },
+  kb:  { d: [['退款政策.pdf', '8 页'], ['开票说明.md', '24 条'], ['交付手册.pdf', '54 页']], h: [['退款周期条款', '98%'], ['专票开票流程', '94%'], ['本地数据留存', '90%']], t: '零幻觉企业客服答复', p: '严格在授权知识范围内响应<span class="cite">[1]</span>，盲区自动引导人工介入<span class="cite">[2]</span>。' },
+  oa:  { d: [['企微回调.json', 'API'], ['飞书应用.yaml', 'BOT'], ['公众号.md', 'MP']], h: [['企微加解密', '95%'], ['群聊 @路由', '91%'], ['自动回复模板', '89%']], t: '办公与私域即时集成', p: '一次调用将同一份精准知识同步到企微、飞书与公众号<span class="cite">[1]</span>，当天上线<span class="cite">[2]</span>。' }
+};
+function setR(k) {
+  document.querySelectorAll('.rt').forEach(b => b.classList.toggle('active', b.dataset.r === k));
+  const r = RG[k];
+  document.getElementById('pipe3').innerHTML = `
+    <div class="pc"><div class="pc-h">01 / SOURCE DOCS</div>${r.d.map(([n, s]) => `<div class="dr"><strong>${n}</strong><span>${s}</span></div>`).join('')}</div>
+    <div class="pc"><div class="pc-h">02 / RETRIEVAL SCORE</div>${r.h.map(([t, p]) => `<div class="hit"><div class="ht"><span>${t}</span><span>${p}</span></div><div class="hb"><i style="width:${p}"></i></div></div>`).join('')}</div>
+    <div class="pc"><div class="pc-h">03 / GROUNDED OUTPUT</div><h3>${r.t}</h3><p>${r.p}</p><span style="font:600 11px var(--mono);color:var(--muted)">FILING: Beijing-LMUAI-20251201S0138</span></div>`;
+}
+setR('seo');
+
+/* 4. LMU Enterprise */
+const EN = {
+  video: { h: 'AI 业务系统定制开发与完整交付', p: '围绕内容生产、AI 视频生成与内部审批等真实业务需求，完成前后端系统定制研发、联调测试、部署上线与运维文档交接，确保系统完整可长期运行。', rows: [['交付标准', '完整可运维软件系统'], ['验收机制', '分阶段里程碑验收'], ['部署边界', '本地 / 专有云安全交付'], ['联系电话', '+86 18599001010']] },
+  ecom:  { h: '图文电商与营销系统完整交付', p: '从商品库对接、主图与文案工作流到权限审批与上线培训，端到端交付可独立运营的企业级营销软件系统。', rows: [['交付内容', '系统代码 + 部署文档'], ['验收机制', '分阶段里程碑验收'], ['部署边界', '专有云 / 私有化部署'], ['联系电话', '+86 18599001010']] },
+  park:  { h: '园区与企业专有化系统交付', p: '打通企业制度、物业报修、能耗监控与智能客服流程，按政企与中大型团队规范完成定制开发、上线验收与运维交接。', rows: [['交付标准', '完整系统 + 运维交接'], ['验收机制', '分阶段里程碑验收'], ['部署边界', '本地 / 专有云数据不出域'], ['联系电话', '+86 18599001010']] }
+};
+function setE(k) {
+  document.querySelectorAll('.et').forEach(b => b.classList.toggle('active', b.dataset.e === k));
+  const e = EN[k];
+  document.getElementById('entPanel').innerHTML = `
+    <div class="ep-l"><h3>${e.h}</h3><p>${e.p}</p><a class="btn btn-w" href="contact.html">预约项目沟通 →</a></div>
+    <div class="ep-r">${e.rows.map(([a, b]) => `<div class="er"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
+}
+setE('video');
+
+/* 5. LMU Tools Cool Demo */
+let cooled = false;
+function renderProcs() {
+  const rows = cooled
+    ? [['Renderer Helper', 8, false, '安全'], ['VideoEncoderSvc', 6, false, '安全'], ['WindowServer', 11, false, '受保护'], ['Finder / System', 3, false, '受保护']]
+    : [['Renderer Helper', 86, true, '可释放'], ['VideoEncoderSvc', 72, true, '可释放'], ['WindowServer', 18, false, '受保护'], ['Finder / System', 4, false, '受保护']];
+  document.getElementById('mdStatus').textContent = cooled ? 'SYSTEM LOAD · 凉爽静音（已安全释放高负载）' : 'SYSTEM LOAD · 偏高（点击右侧一键降温）';
+  document.getElementById('coolBtn').textContent = cooled ? '恢复高负载预览' : '模拟一键降温';
+  document.getElementById('procList').innerHTML = rows.map(([n, p, hi, tag]) =>
+    `<div class="md-row"><strong>${n}</strong><div class="md-bar"><i class="${hi ? 'hi' : ''}" style="width:${p}%"></i></div><span style="text-align:right;font:600 11.5px var(--mono);color:${hi ? '#dc2626' : '#6b7280'}">${tag}</span></div>`
+  ).join('');
+}
+renderProcs();
+
+document.addEventListener('click', e => {
+  const mb = e.target.closest('.mb'); if (mb) setM(mb.dataset.m);
+  const rt = e.target.closest('.rt'); if (rt) setR(rt.dataset.r);
+  const et = e.target.closest('.et'); if (et) setE(et.dataset.e);
+  if (e.target.id === 'coolBtn') { cooled = !cooled; renderProcs(); }
+});
 </script>
-
 </body>
-
 </html>
