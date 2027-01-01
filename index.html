@@ -23,7 +23,7 @@
     <nav class="nav-m" aria-label="四大产品导航">
       <a href="#p01"><i style="background:var(--api)"></i>大模型 API</a>
       <a href="#p02"><i style="background:var(--agent)"></i>AI 知识库</a>
-      <a href="#p03"><i style="background:#111"></i>定制软件交付</a>
+      <a href="#p03"><i style="background:var(--ent)"></i>定制软件交付</a>
       <a href="#p04"><i style="background:#6b7280"></i>Mac 工具</a>
     </nav>
     <div class="nav-r">
@@ -145,13 +145,13 @@
     </div>
   </section>
 
-  <!-- PRODUCT 03: LMU Enterprise (Dark Reversal Hall!) -->
-  <section id="p03" class="hall hall-dark">
+  <!-- PRODUCT 03: LMU Enterprise (Light Architectural Warm Stone) -->
+  <section id="p03" class="hall hall-stone">
     <div class="wrap">
       <div class="hall-head">
         <div>
           <div class="p-kicker">
-            <span class="p-code sil">产品 03</span>
+            <span class="p-code bronze">产品 03</span>
             <span class="p-dom">政企与中大型团队专属</span>
             <span class="p-aud">需求到上线 · 端到端完整软件交付</span>
           </div>
@@ -159,7 +159,7 @@
           <p class="hall-sub">围绕企业真实业务流程，提供从需求梳理、架构研发、联调测试到私有化部署运维的完整软件交付，按里程碑验收、交付即可稳定运行。</p>
         </div>
         <div class="hall-cta">
-          <a class="btn btn-w" href="contact.html">预约项目沟通 →</a>
+          <a class="btn btn-bronze" href="contact.html">预约项目沟通 →</a>
         </div>
       </div>
 
@@ -369,7 +369,7 @@ function setM(k) {
     <div class="kv"><span>模型 ID</span><b style="font-family:var(--mono);font-size:14.5px">${k}</b></div>
     <div class="kv"><span>模型定位</span><b>${m.role}</b></div>
     <div class="kv"><span>上下文窗口</span><b>${m.ctx}</b></div>
-    <div class="kv"><span>协议与结算</span><b>${m.proto} · ${m.bill}</b></div>`;
+    <div class="kv"><span>协议与结算</span><b>OpenAI · ${m.bill}</b></div>`;
   document.getElementById('apiCode').textContent =
 `from openai import OpenAI
 client = OpenAI(api_key="sk-lmu-...", base_url="https://api.lmuai.com/v1")
@@ -398,16 +398,79 @@ setR('seo');
 
 /* 4. LMU Enterprise */
 const EN = {
-  video: { h: 'AI 业务系统定制开发与完整交付', p: '围绕内容生产、AI 视频生成与内部审批等真实业务需求，完成前后端系统定制研发、联调测试、部署上线与运维文档交接，确保系统完整可长期运行。', rows: [['交付标准', '完整可运维软件系统'], ['验收机制', '分阶段里程碑验收'], ['部署边界', '本地 / 专有云安全交付'], ['联系电话', '+86 18599001010']] },
-  ecom:  { h: '图文电商与营销系统完整交付', p: '从商品库对接、主图与文案工作流到权限审批与上线培训，端到端交付可独立运营的企业级营销软件系统。', rows: [['交付内容', '系统代码 + 部署文档'], ['验收机制', '分阶段里程碑验收'], ['部署边界', '专有云 / 私有化部署'], ['联系电话', '+86 18599001010']] },
-  park:  { h: '园区与企业专有化系统交付', p: '打通企业制度、物业报修、能耗监控与智能客服流程，按政企与中大型团队规范完成定制开发、上线验收与运维交接。', rows: [['交付标准', '完整系统 + 运维交接'], ['验收机制', '分阶段里程碑验收'], ['部署边界', '本地 / 专有云数据不出域'], ['联系电话', '+86 18599001010']] }
+  video: {
+    tag: '全栈定制研发 · 端到端交付',
+    h: 'AI 业务系统定制开发与完整交付',
+    p: '围绕内容生产、AI 视频生成与内部审批等真实业务需求，完成前后端系统定制研发、联调测试、部署上线与运维文档交接，确保系统完整可长期运行。',
+    steps: [
+      ['01', '需求蓝图', '流程与边界确认'],
+      ['02', '系统研发', '前后端与模型集成'],
+      ['03', '联调验收', '分阶段里程碑演示'],
+      ['04', '上线交接', '私有部署与运维手册']
+    ],
+    rows: [
+      ['交付标准', '完整可运维软件系统'],
+      ['验收机制', '分阶段里程碑验收'],
+      ['部署边界', '本地 / 专有云安全交付'],
+      ['交付清单', '完整源码 + 架构运维文档']
+    ]
+  },
+  ecom: {
+    tag: '电商与增长系统 · 开箱运营',
+    h: '图文电商与营销系统完整交付',
+    p: '从商品库对接、主图与文案工作流到权限审批与上线培训，端到端交付可独立运营的企业级营销软件系统。',
+    steps: [
+      ['01', '业务对齐', '商品库与渠道梳理'],
+      ['02', '工作流研发', '主图文案与审核流'],
+      ['03', '灰度验证', '权限压测与效果验收'],
+      ['04', '上线培训', '独立运营与持续支持']
+    ],
+    rows: [
+      ['交付内容', '营销系统源码 + 部署包'],
+      ['验收机制', '按业务场景逐项验收'],
+      ['部署边界', '专有云 / 私有化部署'],
+      ['交付清单', '运营手册 + 团队实操培训']
+    ]
+  },
+  park: {
+    tag: '政企专有化 · 数据不出域',
+    h: '园区与企业专有化系统交付',
+    p: '打通企业制度、物业报修、能耗监控与智能客服流程，按政企与中大型团队规范完成定制开发、上线验收与运维交接。',
+    steps: [
+      ['01', '安全评估', '合规与内网架构设计'],
+      ['02', '系统集成', '报修能耗与知识打通'],
+      ['03', '内网联调', '全链路安全性能测试'],
+      ['04', '运维移交', '驻场上线与长效维保']
+    ],
+    rows: [
+      ['交付标准', '完整系统 + 运维交接'],
+      ['验收机制', '按政企规范分期验收'],
+      ['部署边界', '本地 / 内网数据不出域'],
+      ['交付清单', '系统源码 + 合规审计文档']
+    ]
+  }
 };
 function setE(k) {
   document.querySelectorAll('.et').forEach(b => b.classList.toggle('active', b.dataset.e === k));
   const e = EN[k];
   document.getElementById('entPanel').innerHTML = `
-    <div class="ep-l"><h3>${e.h}</h3><p>${e.p}</p><a class="btn btn-w" href="contact.html">预约项目沟通 →</a></div>
-    <div class="ep-r">${e.rows.map(([a, b]) => `<div class="er"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
+    <div class="ep-l">
+      <div class="ep-kicker">${e.tag}</div>
+      <h3>${e.h}</h3>
+      <p class="ep-desc">${e.p}</p>
+      <div class="ep-flow">${e.steps.map(([n, t, d]) => `<div class="ep-step"><span>${n}</span><b>${t}</b><small>${d}</small></div>`).join('')}</div>
+      <div class="ep-actions">
+        <a class="btn btn-bronze" href="contact.html">预约项目沟通 →</a>
+        <a class="btn" href="tel:18599001010">致电 185-9900-1010</a>
+      </div>
+    </div>
+    <div class="ep-r">
+      <div>
+        <div class="ep-rh">核心交付清单与验收标准</div>
+        ${e.rows.map(([a, b]) => `<div class="er"><span>${a}</span><b>${b}</b></div>`).join('')}
+      </div>
+      <div class="ep-foot"><span>源码与技术文档完整移交</span><strong>+86 18599001010</strong></div>
+    </div>`;
 }
 setE('video');
 

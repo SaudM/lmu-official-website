@@ -1,8 +1,8 @@
 :root{
-  --white:#ffffff;--fog:#f3f4f6;--dark:#0b0d12;--dark2:#12151d;
-  --line:#e5e7eb;--line2:#cfd4dc;--dline:rgba(255,255,255,.12);
+  --white:#ffffff;--fog:#f3f4f6;--stone:#f7f5f0;--stone2:#efece5;
+  --line:#e5e7eb;--line2:#cfd4dc;--stone-line:#e2ddd3;
   --ink:#0a0b0e;--ink2:#374151;--muted:#6b7280;--dim:#9ca3af;
-  --api:#1d4ed8;--agent:#0f766e;--ent:#e5e7eb;--tool:#374151;
+  --api:#1d4ed8;--agent:#0f766e;--ent:#9a5b13;--ent-soft:#faf6ef;--tool:#374151;
   --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
 }
@@ -37,6 +37,8 @@ header{
 .btn-blk:hover{background:var(--api);border-color:var(--api)}
 .btn-teal{background:var(--agent);color:#fff;border-color:var(--agent)}
 .btn-teal:hover{filter:brightness(1.08)}
+.btn-bronze{background:var(--ent);color:#fff;border-color:var(--ent)}
+.btn-bronze:hover{background:#7c470e;border-color:#7c470e}
 .btn-w{background:#fff;color:#0b0d12;border-color:#fff}
 .btn-w:hover{background:#dbeafe;border-color:#dbeafe}
 
@@ -75,34 +77,40 @@ h1 .hl{display:block;white-space:nowrap}
 .hall{padding:92px 0;border-bottom:1px solid var(--line)}
 .hall-white{background:var(--white)}
 .hall-fog{background:var(--fog)}
-.hall-dark{background:var(--dark);color:#fff;border-bottom:1px solid var(--dline)}
+.hall-stone{
+  background:
+    linear-gradient(to right,rgba(154,91,19,.045) 1px,transparent 1px) 0 0/36px 36px,
+    linear-gradient(to bottom,rgba(154,91,19,.045) 1px,transparent 1px) 0 0/36px 36px,
+    var(--stone);
+  color:var(--ink);
+  border-bottom:1px solid var(--stone-line);
+}
 
 .hall-head{
   display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
   padding-bottom:28px;margin-bottom:36px;border-bottom:2px solid var(--ink);
 }
 .hall-fog .hall-head{border-bottom-color:var(--agent)}
-.hall-dark .hall-head{border-bottom-color:rgba(255,255,255,.28)}
+.hall-stone .hall-head{border-bottom-color:var(--ent)}
 .hall-white.p04 .hall-head{border-bottom-color:#4b5563}
 .hall-white.p01 .hall-head{border-bottom-color:var(--api)}
 
 .p-kicker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .p-code{font:700 11.5px var(--sans);letter-spacing:.06em;padding:3px 9px;color:#fff;background:var(--api)}
 .p-code.teal{background:var(--agent)}
-.p-code.sil{background:#fff;color:#0b0d12}
+.p-code.bronze{background:var(--ent);color:#fff}
 .p-code.char{background:#374151}
 .p-dom{font:600 12px var(--mono);color:var(--muted)}
-.hall-dark .p-dom{color:#9ca3af}
+.hall-stone .p-dom{color:var(--ink2)}
 .p-aud{font-size:12px;color:var(--muted);padding-left:10px;border-left:1px solid var(--line2)}
-.hall-dark .p-aud{color:#9ca3af;border-left-color:var(--dline)}
+.hall-stone .p-aud{color:var(--muted);border-left-color:var(--stone-line)}
 
 .hall-head h2{margin:0;font-size:clamp(30px,3.6vw,44px);line-height:1.12;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
 .hall-sub{margin:10px 0 0;color:var(--ink2);font-size:15px;max-width:600px}
-.hall-dark .hall-sub{color:#cbd5e1}
 .hall-cta{display:flex;gap:10px;flex-wrap:wrap}
 
 /* Hall 01: LMU API */
-.api-grid>*,.api-kv>*,.api-code,.pipe3>*,.ent-panel>*,.tool-grid>*,.pts>*,.ft-g>*,.qr-grid>*,.info-grid>*,.deliv-steps>*{min-width:0}
+.api-grid>*,.api-kv>*,.api-code,.pipe3>*,.ent-panel>*,.ep-flow>*,.tool-grid>*,.pts>*,.ft-g>*,.qr-grid>*,.info-grid>*,.deliv-steps>*{min-width:0}
 .msw{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line2);margin-bottom:18px}
 .mb{
   border:none;background:#fff;color:var(--muted);
@@ -146,22 +154,38 @@ h1 .hl{display:block;white-space:nowrap}
 .pc p{margin:0 0 14px;font-size:14px;color:var(--ink2);line-height:1.78}
 .cite{font:700 11px var(--mono);color:var(--agent);vertical-align:super;margin-left:2px}
 
-/* Hall 03: LMU Enterprise (Dark Reversal Hall!) */
-.ent-tabs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--dline);margin-bottom:24px}
+/* Hall 03: LMU Enterprise (Light Architectural Warm Stone) */
+.ent-tabs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--stone-line);background:var(--stone2);margin-bottom:20px}
 .et{
-  border:none;border-right:1px solid var(--dline);background:var(--dark2);color:#9ca3af;
-  padding:18px 22px;text-align:left;cursor:pointer;font-size:14px;font-weight:700;
+  border:none;border-right:1px solid var(--stone-line);border-top:2px solid transparent;
+  background:var(--stone2);color:var(--ink2);
+  padding:18px 22px;text-align:left;cursor:pointer;font-size:14.5px;font-weight:700;
+  transition:background .15s,color .15s,border-color .15s;
 }
 .et:last-child{border-right:none}
-.et span{display:block;font:600 11px var(--sans);color:#6b7280;letter-spacing:.06em;margin-bottom:4px}
-.et.active{background:#fff;color:#0b0d12}.et.active span{color:#4b5563}
-.ent-panel{display:grid;grid-template-columns:1.15fr .85fr;border:1px solid var(--dline);background:var(--dark2)}
-.ep-l{padding:36px;border-right:1px solid var(--dline)}
-.ep-l h3{margin:0 0 12px;font-size:24px;color:#fff}
-.ep-l p{margin:0 0 22px;color:#cbd5e1;font-size:14.8px;line-height:1.75}
-.ep-r{padding:36px}
-.er{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--dline);font-size:13.5px;gap:12px}
-.er:last-child{border-bottom:none}.er span{color:#9ca3af}.er b{color:#fff;font-family:var(--mono);font-size:12.5px}
+.et:hover{background:#f5f2eb;color:var(--ink)}
+.et span{display:block;font:600 11px var(--sans);color:var(--muted);letter-spacing:.06em;margin-bottom:4px}
+.et.active{background:#fff;color:var(--ink);border-top-color:var(--ent)}
+.et.active span{color:var(--ent)}
+.ent-panel{display:grid;grid-template-columns:1.25fr .85fr;border:1px solid var(--stone-line);background:#fff}
+.ep-l{padding:36px;border-right:1px solid var(--stone-line)}
+.ep-kicker{font:700 11.5px var(--sans);letter-spacing:.06em;color:var(--ent);margin-bottom:8px}
+.ep-l h3{margin:0 0 10px;font-size:24px;color:var(--ink);letter-spacing:-.02em}
+.ep-desc{margin:0 0 24px;color:var(--ink2);font-size:14.8px;line-height:1.75}
+.ep-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}
+.ep-step{border:1px solid var(--stone-line);background:var(--ent-soft);padding:12px 13px}
+.ep-step span{display:block;font:700 11px var(--mono);color:var(--ent);margin-bottom:4px}
+.ep-step b{display:block;font:700 13px var(--sans);color:var(--ink);margin-bottom:3px}
+.ep-step small{display:block;font:400 11.8px/1.45 var(--sans);color:var(--muted)}
+.ep-actions{display:flex;gap:10px;flex-wrap:wrap}
+.ep-r{padding:36px;background:#fbfaf7;display:flex;flex-direction:column;justify-content:space-between}
+.ep-rh{font:700 12px var(--sans);letter-spacing:.06em;color:var(--ent);padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--stone-line)}
+.er{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--stone-line);font-size:13.5px;gap:12px}
+.er:last-child{border-bottom:none}
+.er span{color:var(--muted);white-space:nowrap}
+.er b{color:var(--ink);font:600 13px var(--sans);text-align:right}
+.ep-foot{margin-top:18px;padding-top:14px;border-top:1px dashed var(--stone-line);font-size:12.5px;color:var(--ink2);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ep-foot strong{color:var(--ent);font:700 12.5px var(--mono)}
 
 /* Hall 04: LMU Tools (White Hardware Dashboard) */
 .tool-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
@@ -201,11 +225,15 @@ footer{padding:52px 0 32px;background:var(--fog);border-top:1px solid var(--line
   .hero-in{padding:60px 20px 36px}
   .tele,.api-grid,.pipe3,.ent-tabs,.ent-panel,.tool-grid,.pts,.ft-g{grid-template-columns:1fr}
   .tc,.pc,.et,.ep-l{border-right:none;border-bottom:1px solid var(--line)}
+  .et,.ep-l{border-bottom-color:var(--stone-line)}
+  .et:last-child{border-bottom:none}
+  .ep-l,.ep-r{padding:24px 20px}
   .api-code{border-left:none;border-top:1px solid var(--line)}
   .hall{padding:64px 0}
 }
 @media(max-width:760px){
   .topo-hint{display:block}
+  .ep-flow{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:480px){
   .kv{padding:14px 14px}
@@ -239,12 +267,12 @@ footer{padding:52px 0 32px;background:var(--fog);border-top:1px solid var(--line
 .info-cell span{display:block;font:600 11.5px var(--sans);letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
 .info-cell a,.info-cell b{font-size:20px;font-weight:700;color:var(--ink)}
 .info-cell a:hover{color:var(--api)}
-.deliv-steps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--dline);background:var(--dark2);margin-top:26px}
-.ds-cell{padding:28px;border-right:1px solid var(--dline)}
+.deliv-steps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--stone-line);background:#fff;margin-top:26px}
+.ds-cell{padding:28px;border-right:1px solid var(--stone-line)}
 .ds-cell:last-child{border-right:none}
-.ds-cell span{display:block;font:700 11.5px var(--sans);letter-spacing:.06em;color:#9ca3af;margin-bottom:10px}
-.ds-cell h3{margin:0 0 8px;font-size:18px;color:#fff}
-.ds-cell p{margin:0;font-size:13.5px;color:#cbd5e1;line-height:1.7}
+.ds-cell span{display:block;font:700 11.5px var(--sans);letter-spacing:.06em;color:var(--ent);margin-bottom:10px}
+.ds-cell h3{margin:0 0 8px;font-size:18px;color:var(--ink)}
+.ds-cell p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.7}
 
 /* Subpage: Legal */
 .legal-wrap{max-width:860px;margin:0 auto;padding:56px 28px 80px}
@@ -266,7 +294,7 @@ footer{padding:52px 0 32px;background:var(--fog);border-top:1px solid var(--line
 @media(max-width:960px){
   .qr-grid,.info-grid,.deliv-steps{grid-template-columns:1fr}
   .info-cell,.ds-cell{border-right:none;border-bottom:1px solid var(--line)}
-  .ds-cell{border-bottom-color:var(--dline)}
+  .ds-cell{border-bottom-color:var(--stone-line)}
   .legal-wrap{padding:36px 16px 56px}
   .legal_doc{padding:26px 20px}
 }
