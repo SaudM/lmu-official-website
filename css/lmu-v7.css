@@ -14,9 +14,12 @@ a{color:inherit;text-decoration:none}
 
 /* Sticky Top Bar (Global Obsidian Dark) */
 header{
-  position:sticky;top:0;z-index:40;height:62px;
-  background:rgba(9,11,16,.88);backdrop-filter:blur(14px);
-  border-bottom:1px solid rgba(255,255,255,.09);color:#fff;
+  position:sticky;top:0;z-index:50;height:62px;
+  background:#090b10;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  box-shadow:0 1px 0 rgba(0,0,0,.22);color:#fff;
+  transform:translate3d(0,0,0);-webkit-backface-visibility:hidden;backface-visibility:hidden;
+  will-change:transform;contain:layout style paint;
 }
 .nav{max-width:1240px;margin:0 auto;height:100%;padding:0 36px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:.04em;white-space:nowrap;color:#fff}
@@ -62,6 +65,7 @@ header .btn-blk:hover{background:#6366f1;border-color:#6366f1}
 .hero{
   position:relative;min-height:calc(100vh - 62px);display:flex;flex-direction:column;justify-content:space-between;
   border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden;color:#fff;
+  isolation:isolate;contain:paint;
   background:
     radial-gradient(680px 480px at 76% 44%,rgba(99,102,241,.22),transparent 68%),
     radial-gradient(460px 360px at 18% 82%,rgba(56,189,248,.08),transparent 65%),
@@ -91,7 +95,7 @@ h1 .hl{display:block;white-space:nowrap}
 /* Bottom 4-Cell Technical Telemetry Bar (Dark Glass) */
 .tele{
   position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);
-  border-top:1px solid rgba(255,255,255,.1);background:rgba(15,18,28,.82);backdrop-filter:blur(10px);
+  border-top:1px solid rgba(255,255,255,.1);background:rgba(13,16,26,.94);
 }
 .tc{padding:16px 28px;border-right:1px solid rgba(255,255,255,.09)}
 .tc:last-child{border-right:none}
@@ -205,7 +209,7 @@ h1 .hl{display:block;white-space:nowrap}
   transition:border-color .18s,transform .18s,box-shadow .18s;
 }
 .lk-card:hover{border-color:var(--liketu);transform:translateY(-2px);box-shadow:0 8px 20px rgba(17,17,17,.08)}
-.lk-shot{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--liketu-soft)}
+.lk-shot{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--liketu-soft);isolation:isolate;transform:translateZ(0)}
 .lk-shot.tall{aspect-ratio:3/4}
 .lk-shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
 .lk-card:hover .lk-shot:not(.motion) img{transform:scale(1.045)}
@@ -217,8 +221,8 @@ h1 .hl{display:block;white-space:nowrap}
   position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none;
 }
 .lk-play i{
-  width:30px;height:30px;border-radius:999px;background:rgba(17,17,17,.62);
-  border:1px solid rgba(255,255,255,.72);display:grid;place-items:center;backdrop-filter:blur(4px);
+  width:30px;height:30px;border-radius:999px;background:rgba(17,17,17,.74);
+  border:1px solid rgba(255,255,255,.72);display:grid;place-items:center;
 }
 .lk-play i::after{
   content:"";display:block;margin-left:2px;width:0;height:0;
@@ -318,7 +322,7 @@ h1 .hl{display:block;white-space:nowrap}
 .ag-eng-t b{color:var(--ink);font-weight:600}
 .ag-eng-t span{font:700 11.8px var(--mono);font-variant-numeric:tabular-nums;color:var(--agent)}
 .ag-eng-t span.base{color:var(--muted)}
-.ag-eb{height:6px;background:var(--line);overflow:hidden}
+.ag-eb{height:6px;background:var(--line);overflow:hidden;contain:paint}
 .ag-eb i{position:relative;display:block;height:100%;background:var(--agent);transition:width .85s cubic-bezier(.22,1,.36,1),background-color .35s ease}
 .ag-eb i.base{background:#94a3b8}
 .ag-eb i:not(.base)::after{
@@ -334,6 +338,7 @@ h1 .hl{display:block;white-space:nowrap}
   position:relative;height:146px;
   background:linear-gradient(135deg,#071112 0%,#0b1a1c 58%,#0d2224 100%);
   border-bottom:1px solid var(--line);overflow:hidden;
+  isolation:isolate;contain:paint;
 }
 .geo-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .geo-hud{
@@ -468,7 +473,7 @@ h1 .hl{display:block;white-space:nowrap}
 .mac-menubar{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   margin:0 -16px 14px;padding:7px 14px;
-  background:rgba(255,255,255,.8);backdrop-filter:blur(12px);
+  background:rgba(255,255,255,.94);
   border-bottom:1px solid rgba(15,23,42,.08);font-size:11.5px;color:var(--ink2);
 }
 .mb-left{display:inline-flex;align-items:center;gap:12px;min-width:0}
@@ -688,7 +693,7 @@ footer{padding:52px 0 32px;background:var(--fog);border-top:1px solid var(--line
 }
 
 /* Precision Ambient Motion Layers (Scheme A) */
-.hall-fx{position:relative;overflow:hidden}
+.hall-fx{position:relative;overflow:hidden;isolation:isolate;contain:paint}
 .hall-fx>.wrap{position:relative;z-index:2}
 .bg-fx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1}
 .agent-fx{
