@@ -89,6 +89,7 @@
         <button class="mb mb-more" data-m="more-flagships" type="button">其他旗舰模型 · 60+</button>
       </div>
       <div class="topo">
+        <canvas id="topoFx" class="bg-fx" aria-hidden="true"></canvas>
         <svg viewBox="0 0 980 346" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LMU API 路由拓扑">
           <path d="M 190 172 L 330 172" fill="none" stroke="#1d4ed8" stroke-width="2.5" class="flow-on"/>
           <path id="br-deepseek-flash"  d="M 590 172 C 655 172,665 25,725 25" fill="none" stroke="#cbd5e1" stroke-width="2"/>
@@ -154,7 +155,8 @@
   </section>
 
   <!-- PRODUCT 02: LMU Agent (Soft Fog + Deep Teal!) -->
-  <section id="p02" class="hall hall-fog">
+  <section id="p02" class="hall hall-fog hall-fx">
+    <canvas id="agentFx" class="bg-fx agent-fx" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hall-head">
         <div>
@@ -209,7 +211,8 @@
   </section>
 
   <!-- PRODUCT 04: LMU Tools — MacUnburden (Pure White Hardware Utility) -->
-  <section id="p04" class="hall hall-white p04">
+  <section id="p04" class="hall hall-white p04 hall-fx">
+    <canvas id="macFx" class="bg-fx mac-fx" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hall-head">
         <div>
@@ -392,13 +395,50 @@
 </footer>
 
 <script>
-/* 1. White 3D Gravity Particle Sphere */
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let setMacHeat = () => {};
+function mountVisibleCanvas(cv, drawFn) {
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const host = cv.parentElement;
+  let w = 0, h = 0, raf = 0, visible = false;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resize() {
+    const r = host.getBoundingClientRect();
+    w = r.width; h = r.height;
+    cv.width = Math.max(1, Math.round(w * dpr));
+    cv.height = Math.max(1, Math.round(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (REDUCED_MOTION) drawFn(ctx, w, h, true);
+  }
+  function tick() {
+    raf = 0;
+    if (!visible || document.hidden) return;
+    drawFn(ctx, w, h, false);
+    if (!REDUCED_MOTION) raf = requestAnimationFrame(tick);
+  }
+  function start() {
+    if (REDUCED_MOTION) { drawFn(ctx, w, h, true); return; }
+    if (visible && !document.hidden && !raf) raf = requestAnimationFrame(tick);
+  }
+  new ResizeObserver(resize).observe(host);
+  const io = new IntersectionObserver(entries => {
+    visible = entries.some(en => en.isIntersecting);
+    if (visible) start();
+    else if (raf) { cancelAnimationFrame(raf); raf = 0; }
+  }, { threshold: 0.01 });
+  io.observe(host);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; }
+    else if (!document.hidden && visible) start();
+  });
+  resize();
+}
+
+/* 1. White 3D Dual-Ring Orbital & Pulse Sphere */
 (function(){
   const cv = document.getElementById('gravity');
-  const ctx = cv.getContext('2d');
-  let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
   let mx = 0, my = 0, pxC = -9999, pyC = -9999, t = 0;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const N = 165, pts = [], golden = Math.PI * (3 - Math.sqrt(5));
   for (let i = 0; i < N; i++) {
     const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = golden * i;
@@ -409,22 +449,35 @@
     const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y, dz = pts[i].z - pts[j].z;
     if (dx*dx + dy*dy + dz*dz < 0.21) edges.push([i, j]);
   }
-  function resize() {
-    const r = cv.parentElement.getBoundingClientRect();
-    w = r.width; h = r.height; cv.width = w * dpr; cv.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  new ResizeObserver(resize).observe(cv.parentElement);
   cv.parentElement.addEventListener('pointermove', e => {
     const r = cv.getBoundingClientRect();
     pxC = e.clientX - r.left; pyC = e.clientY - r.top;
     mx = (pxC / r.width - 0.5) * 0.5; my = (pyC / r.height - 0.5) * 0.4;
   }, { passive: true });
-  function draw() {
+  mountVisibleCanvas(cv, (ctx, w, h, isStatic) => {
     ctx.clearRect(0, 0, w, h);
     const cx = w > 900 ? w * 0.75 : w * 0.55, cy = h * 0.48, rad = Math.min(w, h) * 0.44;
     const ry = t * 0.14 + mx, rx = 0.25 + my;
     const cyr = Math.cos(ry), syr = Math.sin(ry), cxr = Math.cos(rx), sxr = Math.sin(rx);
+    // Two tilted precision orbital rings
+    ctx.save();
+    ctx.translate(cx, cy);
+    for (let k = 0; k < 2; k++) {
+      ctx.save();
+      ctx.rotate((k === 0 ? 0.34 : -0.46) + mx * 0.38 + t * (k === 0 ? 0.05 : -0.035));
+      const rxO = rad * (k === 0 ? 1.15 : 1.03), ryO = rad * (k === 0 ? 0.34 : 0.26);
+      ctx.strokeStyle = k === 0 ? 'rgba(29,78,216,0.20)' : 'rgba(15,23,42,0.10)';
+      ctx.lineWidth = k === 0 ? 1.05 : 0.8;
+      ctx.beginPath(); ctx.ellipse(0, 0, rxO, ryO, 0, 0, Math.PI * 2); ctx.stroke();
+      const ang = t * (k === 0 ? 0.65 : -0.48) + k * 2.1;
+      const sx = Math.cos(ang) * rxO, sy = Math.sin(ang) * ryO;
+      ctx.fillStyle = k === 0 ? 'rgba(29,78,216,0.18)' : 'rgba(29,78,216,0.12)';
+      ctx.beginPath(); ctx.arc(sx, sy, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1d4ed8';
+      ctx.beginPath(); ctx.arc(sx, sy, 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
     const proj = pts.map(p => {
       const x1 = p.x * cyr - p.z * syr, z1 = p.x * syr + p.z * cyr;
       const y2 = p.y * cxr - z1 * sxr, z2 = p.y * sxr + z1 * cxr;
@@ -435,19 +488,157 @@
       return { x, y, z: z2, hot: p.hot };
     });
     ctx.lineWidth = 0.75;
-    for (const [a, b] of edges) {
+    for (let idx = 0; idx < edges.length; idx++) {
+      const [a, b] = edges[idx];
       const pa = proj[a], pb = proj[b], d = (pa.z + pb.z) * 0.5;
       const al = Math.max(0.05, Math.min(0.24, (d + 1) * 0.12));
-      ctx.strokeStyle = (pa.hot || pb.hot) && d > 0.15 ? `rgba(29,78,216,${al * 1.9})` : `rgba(10,11,14,${al})`;
+      const hotEdge = (pa.hot || pb.hot) && d > 0.12;
+      ctx.strokeStyle = hotEdge ? `rgba(29,78,216,${al * 1.9})` : `rgba(10,11,14,${al})`;
       ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+      if (hotEdge && idx % 5 === 0) {
+        const u = (t * 0.55 + idx * 0.17) % 1;
+        ctx.fillStyle = 'rgba(29,78,216,0.78)';
+        ctx.beginPath(); ctx.arc(pa.x + (pb.x - pa.x) * u, pa.y + (pb.y - pa.y) * u, 1.9, 0, Math.PI * 2); ctx.fill();
+      }
     }
     for (const p of proj) {
       ctx.fillStyle = p.hot && p.z > -0.15 ? '#1d4ed8' : `rgba(10,11,14,${Math.max(0.15, (p.z + 1) * 0.4)})`;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.hot ? 3 : 1.7, 0, Math.PI * 2); ctx.fill();
     }
-    if (!reduced) { t += 0.013; requestAnimationFrame(draw); }
+    if (!isStatic) t += 0.013;
+  });
+})();
+
+/* 1b. #p01 API Gateway Optical Fiber Stream */
+(function(){
+  const cv = document.getElementById('topoFx');
+  const pkts = Array.from({ length: 34 }, (_, i) => ({
+    u: (i * 0.137) % 1,
+    spd: 0.0022 + (i % 5) * 0.00055,
+    lane: i % 8,
+    size: 1.5 + (i % 3) * 0.45
+  }));
+  function posAt(u, lane, w, h) {
+    const midY = h * 0.50;
+    const targetY = h * (0.08 + lane * 0.12);
+    if (u < 0.36) {
+      const k = u / 0.36;
+      const startY = midY + ((lane - 3.5) * h * 0.045);
+      return [k * w * 0.36, startY + (midY - startY) * (k * k * (3 - 2 * k))];
+    }
+    if (u < 0.54) {
+      return [w * (0.36 + (u - 0.36)), midY];
+    }
+    const k = (u - 0.54) / 0.46;
+    const ease = k * k * (3 - 2 * k);
+    return [w * (0.54 + k * 0.46), midY + (targetY - midY) * ease];
   }
-  resize(); draw();
+  mountVisibleCanvas(cv, (ctx, w, h, isStatic) => {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of pkts) {
+      const [x, y] = posAt(p.u, p.lane, w, h);
+      const [x0, y0] = posAt(Math.max(0, p.u - 0.055), p.lane, w, h);
+      const grad = ctx.createLinearGradient(x0, y0, x, y);
+      grad.addColorStop(0, 'rgba(29,78,216,0)');
+      grad.addColorStop(1, 'rgba(29,78,216,0.18)');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = p.size;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x, y); ctx.stroke();
+      ctx.fillStyle = 'rgba(29,78,216,0.18)';
+      ctx.beginPath(); ctx.arc(x, y, p.size * 0.95, 0, Math.PI * 2); ctx.fill();
+      if (!isStatic) p.u = (p.u + p.spd) % 1;
+    }
+  });
+})();
+
+/* 1c. LMU Agent Optical Harmonic Lattice */
+(function(){
+  const cv = document.getElementById('agentFx');
+  let t = 0, mx = 0, my = 0, pxC = -9999, pyC = -9999;
+  cv.parentElement.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect();
+    pxC = e.clientX - r.left; pyC = e.clientY - r.top;
+    mx = (pxC / Math.max(1, r.width) - 0.5) * 18;
+    my = (pyC / Math.max(1, r.height) - 0.5) * 14;
+  }, { passive: true });
+  mountVisibleCanvas(cv, (ctx, w, h, isStatic) => {
+    ctx.clearRect(0, 0, w, h);
+    const mobile = w < 720;
+    const rows = mobile ? 8 : 12, cols = mobile ? 12 : 18;
+    const grid = [];
+    for (let r = 0; r < rows; r++) {
+      const row = [];
+      for (let c = 0; c < cols; c++) {
+        const u = c / (cols - 1), v = r / (rows - 1);
+        const bx = w * u + mx * (v - 0.5);
+        const by = h * v + my * (u - 0.5);
+        const wave = Math.sin(u * 6.0 + t * 0.9) * Math.cos(v * 4.8 - t * 0.7) * 9;
+        const dist = Math.hypot(bx - pxC, by - pyC);
+        const ripple = dist < 170 ? Math.sin(dist * 0.065 - t * 3.5) * (1 - dist / 170) * 14 : 0;
+        row.push({ x: bx, y: by + wave + ripple });
+      }
+      grid.push(row);
+    }
+    ctx.lineWidth = 0.7;
+    for (let r = 0; r < rows; r++) {
+      ctx.beginPath();
+      for (let c = 0; c < cols; c++) {
+        const pt = grid[r][c];
+        c === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.strokeStyle = 'rgba(15,118,110,0.10)';
+      ctx.stroke();
+    }
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const pt = grid[r][c];
+      const hot = (r + c) % 5 === 0;
+      ctx.fillStyle = hot ? 'rgba(15,118,110,0.28)' : 'rgba(15,118,110,0.14)';
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, hot ? 2.1 : 1.25, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!isStatic) t += 0.014;
+  });
+})();
+
+/* 1d. MacUnburden Interactive Thermal Particle Field */
+(function(){
+  const cv = document.getElementById('macFx');
+  let curHeat = 1, targetHeat = 1;
+  setMacHeat = function(sysCpu) {
+    targetHeat = Math.max(0, Math.min(1, (sysCpu - 22) / 56));
+    cv.dataset.thermal = targetHeat > 0.35 ? 'warm' : 'cool';
+  };
+  const ps = Array.from({ length: 50 }, (_, i) => ({
+    x: ((i * 73) % 100) / 100,
+    y: ((i * 41) % 100) / 100,
+    r: 1.8 + (i % 4) * 0.85,
+    ph: i * 0.7,
+    vy: 0.0009 + (i % 5) * 0.00038
+  }));
+  cv.dataset.thermal = 'warm';
+  mountVisibleCanvas(cv, (ctx, w, h, isStatic) => {
+    ctx.clearRect(0, 0, w, h);
+    curHeat += (targetHeat - curHeat) * (isStatic ? 1 : 0.06);
+    const spdMul = 0.28 + curHeat * 1.9;
+    const red = Math.round(15 + curHeat * (217 - 15));
+    const grn = Math.round(118 + curHeat * (119 - 118));
+    const blu = Math.round(110 + curHeat * (6 - 110));
+    const alpha = 0.16 + curHeat * 0.14;
+    for (const p of ps) {
+      if (!isStatic) {
+        p.ph += 0.025 * spdMul;
+        p.y -= p.vy * spdMul;
+        if (p.y < -0.04) p.y = 1.04;
+      }
+      const x = p.x * w + Math.sin(p.ph) * (6 + curHeat * 14);
+      const y = p.y * h;
+      ctx.fillStyle = `rgba(${red},${grn},${blu},${alpha.toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(x, y, p.r, 0, Math.PI * 2); ctx.fill();
+      if (p.r > 3.2) {
+        ctx.fillStyle = `rgba(${red},${grn},${blu},${(alpha * 0.35).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(x, y, p.r * 2.4, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  });
 })();
 
 /* 2. LMU API Topology */
@@ -852,6 +1043,7 @@ function renderProcs() {
   const relCpu = selProcs.reduce((s, p) => s + p.cpu, 0);
   const relGpu = selProcs.reduce((s, p) => s + p.gpu, 0);
   const { sysCpu, sysGpu, sysMem, isCool } = getSysLoad();
+  setMacHeat(sysCpu, sysGpu);
 
   const statusText = isCool
     ? '已安全释放高负载（凉爽静音）'
