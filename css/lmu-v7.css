@@ -123,8 +123,8 @@ h1 .hl{display:block;white-space:nowrap}
 .mb:hover{color:var(--ink);background:#f9fafb}
 .mb.active{background:var(--api);color:#fff}
 .mb.mb-more{color:var(--api)}.mb.mb-more.active{color:#fff}
-.topo{border:1px solid var(--line);background:#f8fafc;padding:20px;margin-bottom:20px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.topo svg{display:block;width:100%;min-width:720px;height:auto}
+.topo{position:relative;border:1px solid var(--line);background:#f8fafc;padding:20px;margin-bottom:20px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.topo svg{position:relative;z-index:2;display:block;width:100%;min-width:720px;height:auto}
 .topo-hint{display:none;font:600 11.5px var(--sans);color:var(--muted);margin:-12px 0 18px;text-align:right}
 @keyframes dash{to{stroke-dashoffset:-28}}
 .flow-on{stroke-dasharray:8 6;animation:dash .85s linear infinite}
@@ -548,7 +548,18 @@ footer{padding:52px 0 32px;background:var(--fog);border-top:1px solid var(--line
   .legal_doc{padding:26px 20px}
 }
 
-/* Resource Strip (Blog) */
+/* Precision Ambient Motion Layers (Scheme A) */
+.hall-fx{position:relative;overflow:hidden}
+.hall-fx>.wrap{position:relative;z-index:2}
+.bg-fx{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1}
+.agent-fx{
+  -webkit-mask-image:radial-gradient(ellipse 80% 78% at 78% 36%,#000 22%,transparent 82%);
+  mask-image:radial-gradient(ellipse 80% 78% at 78% 36%,#000 22%,transparent 82%);
+}
+.mac-fx{
+  -webkit-mask-image:radial-gradient(ellipse 88% 84% at 52% 56%,#000 25%,transparent 88%);
+  mask-image:radial-gradient(ellipse 88% 84% at 52% 56%,#000 25%,transparent 88%);
+}
 .res-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:44px}
 .res-strip.res-one{grid-template-columns:1fr}
 .res-card{
