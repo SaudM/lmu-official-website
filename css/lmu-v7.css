@@ -146,9 +146,10 @@ h1 .hl{display:block;white-space:nowrap}
 .pc-h{font:700 10.5px var(--mono);letter-spacing:.12em;color:var(--agent);margin-bottom:14px}
 .dr{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.2px;gap:10px}
 .dr:last-child{border-bottom:none}
-.dr span{font:500 11.5px var(--mono);color:var(--muted)}
+.dr span{font:500 11.8px var(--sans);color:var(--muted);text-align:right;flex-shrink:0}
 .hit{margin-bottom:14px}.hit:last-child{margin-bottom:0}
-.ht{display:flex;justify-content:space-between;font-size:12.8px;font-weight:600;margin-bottom:5px}
+.ht{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.8px;font-weight:600;margin-bottom:5px}
+.ht span:last-child{font:500 11.5px var(--sans);color:var(--muted);text-align:right;flex-shrink:0}
 .hb{height:5px;background:var(--line);overflow:hidden}.hb i{display:block;height:100%;background:var(--agent)}
 .pc h3{margin:0 0 10px;font-size:19px}
 .pc p{margin:0 0 14px;font-size:14px;color:var(--ink2);line-height:1.78}
