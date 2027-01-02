@@ -91,7 +91,9 @@
       <div class="topo">
         <canvas id="topoFx" class="bg-fx" aria-hidden="true"></canvas>
         <svg viewBox="0 0 980 346" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LMU API 路由拓扑">
-          <path d="M 190 172 L 330 172" fill="none" stroke="#1d4ed8" stroke-width="2.5" class="flow-on"/>
+          <path d="M 246 74 C 288 74,294 150,330 150" fill="none" stroke="#1d4ed8" stroke-width="2.2" class="flow-on"/>
+          <path d="M 246 172 L 330 172" fill="none" stroke="#1d4ed8" stroke-width="2.2" class="flow-on"/>
+          <path d="M 246 270 C 288 270,294 194,330 194" fill="none" stroke="#1d4ed8" stroke-width="2.2" class="flow-on"/>
           <path id="br-deepseek-flash"  d="M 590 172 C 655 172,665 25,725 25" fill="none" stroke="#cbd5e1" stroke-width="2"/>
           <path id="br-deepseek-v4-pro" d="M 590 172 C 655 172,665 67,725 67" fill="none" stroke="#cbd5e1" stroke-width="2"/>
           <path id="br-qwen4-max"       d="M 590 172 C 655 172,665 109,725 109" fill="none" stroke="#cbd5e1" stroke-width="2"/>
@@ -100,9 +102,15 @@
           <path id="br-MiniMax-M4"      d="M 590 172 C 655 172,665 235,725 235" fill="none" stroke="#cbd5e1" stroke-width="2"/>
           <path id="br-mimo-v2.6-pro"   d="M 590 172 C 655 172,665 277,725 277" fill="none" stroke="#cbd5e1" stroke-width="2"/>
           <path id="br-more-flagships"  d="M 590 172 C 655 172,665 319,725 319" fill="none" stroke="#cbd5e1" stroke-width="2"/>
-          <rect x="20" y="134" width="170" height="76" fill="#fff" stroke="#0a0b0e" stroke-width="1.5"/>
-          <text x="105" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#0a0b0e">业务后端 / IDE</text>
-          <text x="105" y="186" text-anchor="middle" font-size="10.2" font-family="ui-monospace,monospace" fill="#6b7280">OpenAI / Anthropic SDK</text>
+          <rect x="12" y="40" width="234" height="68" fill="#fff" stroke="#0a0b0e" stroke-width="1.4"/>
+          <text x="129" y="68" text-anchor="middle" font-size="12.6" font-weight="700" fill="#0a0b0e">AI 编程与 Agent</text>
+          <text x="129" y="89" text-anchor="middle" font-size="10.2" font-family="ui-monospace,monospace" fill="#1d4ed8">Trae · WorkBuddy · Cline</text>
+          <rect x="12" y="138" width="234" height="68" fill="#fff" stroke="#0a0b0e" stroke-width="1.4"/>
+          <text x="129" y="166" text-anchor="middle" font-size="12.6" font-weight="700" fill="#0a0b0e">桌面客户端与工作流</text>
+          <text x="129" y="187" text-anchor="middle" font-size="10.2" font-family="ui-monospace,monospace" fill="#6b7280">Cherry Studio · Dify · n8n</text>
+          <rect x="12" y="236" width="234" height="68" fill="#fff" stroke="#0a0b0e" stroke-width="1.4"/>
+          <text x="129" y="264" text-anchor="middle" font-size="12.6" font-weight="700" fill="#0a0b0e">自研业务后端 / SDK</text>
+          <text x="129" y="285" text-anchor="middle" font-size="10.2" font-family="ui-monospace,monospace" fill="#6b7280">OpenAI / Anthropic 标准协议</text>
           <rect x="330" y="124" width="260" height="96" fill="#0a0b0e"/>
           <text x="460" y="161" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">api.lmuai.com</text>
           <text x="460" y="183" text-anchor="middle" font-size="11.5" font-family="ui-monospace,monospace" fill="#9ca3af">鉴权 · 限额 · 审计 · 按量</text>
@@ -523,7 +531,7 @@ function mountVisibleCanvas(cv, drawFn) {
     const targetY = h * (0.08 + lane * 0.12);
     if (u < 0.36) {
       const k = u / 0.36;
-      const startY = midY + ((lane - 3.5) * h * 0.045);
+      const startY = [0.21, 0.50, 0.79][lane % 3] * h;
       return [k * w * 0.36, startY + (midY - startY) * (k * k * (3 - 2 * k))];
     }
     if (u < 0.54) {
