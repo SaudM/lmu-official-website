@@ -325,6 +325,17 @@
   </section>
 </main>
 
+<div class="lk-lb" id="lkLb" role="dialog" aria-modal="true" aria-label="立刻图作品预览">
+  <div class="lk-lb-box">
+    <button class="lk-lb-close" id="lkLbClose" type="button" aria-label="关闭预览">×</button>
+    <img id="lkLbImg" src="" alt="">
+    <div class="lk-lb-bar">
+      <div><b id="lkLbTitle"></b><small id="lkLbSub"></small></div>
+      <a class="btn btn-rose" href="https://liketu.ai/" target="_blank" rel="noopener" style="padding:7px 14px;font-size:12px">前往立刻图 →</a>
+    </div>
+  </div>
+</div>
+
 <footer>
   <div class="wrap">
     <div class="ft-g">
@@ -507,11 +518,13 @@ const LK = {
       ['03', '先主图铺开', '风格一致 · 最多 8 张'],
       ['04', '按平台导出', 'zip 包附上传说明']
     ],
-    ratios: [
-      ['1:1', 42, 42, '800×800', '淘宝 / 京东 / 拼多多'],
-      ['3:4', 34, 46, '750×1000', '小红书 / 抖音小店'],
-      ['4:3', 48, 36, '800×600', '美团外卖头图/菜品'],
-      ['原比例', 52, 38, '长边 2048', '自定义无裁切']
+    tall: false,
+    motion: false,
+    gallery: [
+      ['images/liketu/tumbler-1.jpg',   '1:1 原图', '白底主图',     '800×800 · 淘宝/京东'],
+      ['images/liketu/tumbler-2.jpg',   '3:4 场景', '晨光木桌场景', '750×1000 · 小红书/抖店'],
+      ['images/liketu/tumbler-3.jpg',   '4:3 户外', '山野露营种草', '800×600 · 风格一致'],
+      ['images/liketu/headphone-2.jpg', '棚拍质感', '黑曜石主图',   '长边 2048 · 细节精修']
     ],
     rh: '核心能力与导出规格',
     rows: [
@@ -534,11 +547,13 @@ const LK = {
       ['03', '导演 6 步精控', '角色、镜头与景别'],
       ['04', '1080P 成片', '多平台画幅直出']
     ],
-    ratios: [
-      ['16:9', 56, 32, '横屏 1080P', '官网 / B站 / 长视频'],
-      ['9:16', 28, 50, '竖屏 1080P', '抖音 / 视频号 / 小红书'],
-      ['1:1', 42, 42, '方形画幅', '社媒 / 详情页插播'],
-      ['3:4', 34, 46, '竖版封面帧', '种草封面 / 信息流']
+    tall: true,
+    motion: false,
+    gallery: [
+      ['images/liketu/paper.jpg',      '1080P',    '纸感杂志封面', '讲解短片 · 带字排版'],
+      ['images/liketu/cinema.jpg',     '6 步导演', '深夜实录暗调', '电影质感 · 逐镜可控'],
+      ['images/liketu/keynote.jpg',    '发布会风', '架构解析封面', '产品宣发 · 清晰聚焦'],
+      ['images/liketu/swiss-dark.jpg', '瑞士数据', '成本实测对照', '带字海报 · 逐字核对']
     ],
     rh: '短片工作流与交付能力',
     rows: [
@@ -561,11 +576,13 @@ const LK = {
       ['03', '参数预校验', '提交前拦截缺图与异常'],
       ['04', '异步回传', '任务追踪与历史留存']
     ],
-    ratios: [
-      ['T2V', 54, 34, '文生视频', '纯描述生成动态镜头'],
-      ['I2V', 44, 44, '首帧驱动', '跟随首帧原图比例'],
-      ['R2V', 50, 36, '多图融合', '1–9 张保持主体一致'],
-      ['弹性并发', 54, 34, '多密钥调度', '在飞最少优先分配']
+    tall: false,
+    motion: true,
+    gallery: [
+      ['images/liketu/coffee-1.jpg',    'I2V 首帧', '洞石光影推镜', '原图作首帧动起来'],
+      ['images/liketu/coffee-2.jpg',    '微距动态', '冰块凝露特写', '流体细节自然演进'],
+      ['images/liketu/coffee-3.jpg',    'R2V 融合', '多图场景延展', '1–9 张保持主体一致'],
+      ['images/liketu/headphone-3.jpg', 'T2V 运镜', '金属拉丝环绕', '工业质感镜头语言']
     ],
     rh: '专业视频引擎与安全边界',
     rows: [
@@ -588,7 +605,7 @@ function setL(k) {
       <h3>${d.h}</h3>
       <p class="lk-desc">${d.p}</p>
       <div class="lk-steps">${d.steps.map(([n, t, s]) => `<div class="lk-st"><span>${n}</span><b>${t}</b><small>${s}</small></div>`).join('')}</div>
-      <div class="lk-ratios">${d.ratios.map(([lbl, w, h, nm, sub]) => `<div class="lk-rc"><div class="lk-frame-wrap"><div class="lk-frame" style="width:${w}px;height:${h}px">${lbl}</div></div><b>${nm}</b><small>${sub}</small></div>`).join('')}</div>
+      <div class="lk-gallery">${d.gallery.map(([src, badge, nm, sub]) => `<button type="button" class="lk-card" data-lb-src="${src}" data-lb-title="${nm}" data-lb-sub="${badge} · ${sub}" aria-label="放大预览：${nm}"><div class="lk-shot${d.tall ? ' tall' : ''}${d.motion ? ' motion' : ''}"><span class="lk-badge">${badge}</span>${d.motion ? '<span class="lk-play" aria-hidden="true"><i></i></span><span class="lk-bar" aria-hidden="true"></span>' : ''}<img src="${src}" alt="${nm}" loading="eager" decoding="async"></div><div class="lk-cap"><b>${nm}</b><small>${sub}</small></div></button>`).join('')}</div>
     </div>
     <div class="lk-r">
       <div>
@@ -822,6 +839,19 @@ renderProcs();
 document.addEventListener('click', e => {
   const mb = e.target.closest('.mb'); if (mb) setM(mb.dataset.m);
   const lt = e.target.closest('.lt'); if (lt) setL(lt.dataset.l);
+  const lkc = e.target.closest('.lk-card[data-lb-src]');
+  if (lkc) {
+    const lb = document.getElementById('lkLb');
+    const im = document.getElementById('lkLbImg');
+    im.src = lkc.dataset.lbSrc;
+    im.alt = lkc.dataset.lbTitle;
+    document.getElementById('lkLbTitle').textContent = lkc.dataset.lbTitle;
+    document.getElementById('lkLbSub').textContent = lkc.dataset.lbSub;
+    lb.classList.add('open');
+  }
+  if (e.target.id === 'lkLb' || e.target.id === 'lkLbClose') {
+    document.getElementById('lkLb').classList.remove('open');
+  }
   const rt = e.target.closest('.rt'); if (rt) setR(rt.dataset.r);
   const et = e.target.closest('.et'); if (et) setE(et.dataset.e);
   const pr = e.target.closest('.md-row[data-pid]');
@@ -838,6 +868,9 @@ document.addEventListener('click', e => {
     }
     renderProcs();
   }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('lkLb').classList.remove('open');
 });
 
 /* 6. Trusted Clients Dual-Row Marquee (real invoiced clients from api.lmuai.com) */
