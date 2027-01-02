@@ -114,6 +114,35 @@
         <div class="api-kv" id="apiKV"></div>
         <div class="api-code"><pre id="apiCode"></pre></div>
       </div>
+
+      <div class="comp-wrap">
+        <div class="comp-head">
+          <span>企业级合规与可靠性保障 · COMPLIANCE &amp; SLA</span>
+          <a href="https://api.lmuai.com/monitor" target="_blank" rel="noopener">查看实时运行状态 ↗</a>
+        </div>
+        <div class="comp-strip">
+          <div class="comp-c">
+            <span class="cc-k"><i></i>01 · 三备案可查</span>
+            <h3>法定资质完备</h3>
+            <p>北京心彩未来科技有限公司运营，已完成 ICP、公安网安与生成式 AI 服务备案（Beijing-LMUAI-20251201S0138），支持<a href="https://mp.weixin.qq.com/s/hjohOPflTZ96yQQW4mXwKg" target="_blank" rel="noopener">网信办公示查验 ↗</a>。</p>
+          </div>
+          <div class="comp-c">
+            <span class="cc-k"><i></i>02 · 境内零留存</span>
+            <h3>不落盘 · 不训练</h3>
+            <p>账户、订单与加密 API Key 仅存中国境内；Prompt 与响应内存转发即释放，不持久化、不用于任何模型训练，内置内容安全风控。</p>
+          </div>
+          <div class="comp-c">
+            <span class="cc-k"><i></i>03 · 正规采购</span>
+            <h3>合同 · 发票 · DPA</h3>
+            <p>支持企业对公打款、正式采购合同、数据处理协议（DPA）与增值税发票开具；提供用量导出 API 便于财务自动对账。</p>
+          </div>
+          <div class="comp-c">
+            <span class="cc-k"><i></i>04 · 治理与高可用</span>
+            <h3>三层控费 · 99.5% SLA</h3>
+            <p>支持团队 / 成员 / Key 三层预算隔离，离职移除即强制停权；多源自动故障转移，提供<a href="https://api.lmuai.com/monitor" target="_blank" rel="noopener">公开运行监控页 ↗</a>。</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -208,7 +237,7 @@
           </div>
         </div>
         <div>
-          <h3 style="margin:0 0 10px;font-size:23px;line-height:1.28;letter-spacing:-.02em">活动监视器看不到的每进程 GPU%，免 sudo 实测</h3>
+          <h3 style="margin:0 0 10px;font-size:23px;line-height:1.28;letter-spacing:-.02em">每进程实测 GPU%，连活动监视器都看不到</h3>
           <p style="margin:0;color:var(--ink2);font-size:14.5px;line-height:1.75">通过读取 Apple Silicon 的 AGX 显卡驱动进程记账，免 sudo、免关 SIP 拿到真实每进程 GPU%；自动将 Helper 归属到父应用，系统核心进程禁止勾选，确认后以 SIGTERM 优雅释放。</p>
           <div class="t-cmp">
             <div class="t-cmp-r"><span>系统活动监视器</span><b>无每进程 GPU% · 逐个手动结束</b></div>
@@ -238,6 +267,26 @@
         <div class="pt"><span>英伟达初创加速计划</span><h3>英伟达</h3><p>通过初创企业扶持计划提供技术支持、市场资源与战略合作。</p></div>
         <div class="pt"><span>中国电信算力云</span><h3>中国电信</h3><p>提供大模型算力云主机支持与深度定制服务，保障国内稳定运行。</p></div>
         <div class="pt"><span>华为鸿蒙生态</span><h3>华为鸿蒙</h3><p>优先适配最新系统级 AI 助手，推动智能化能力与终端生态整合。</p></div>
+      </div>
+
+      <div class="trust-wall">
+        <div class="tw-head">
+          <div>
+            <div class="tw-k">信赖与服务 · ENTERPRISE &amp; RESEARCH CLIENTS</div>
+            <p class="tw-sub">已为央国企、国家级科研院所、行业上市企业及顶尖高校提供稳定 API 与 AI 基础设施服务</p>
+          </div>
+        </div>
+        <div class="mq-box">
+          <!-- Row 1: SOEs, National Research Institutes & Leading Enterprises (scroll left) -->
+          <div class="mq mq-left" aria-label="企业与科研院所客户">
+            <div class="mq-track" id="mqRow1"></div>
+          </div>
+          <!-- Row 2: C9 / 985 Universities (scroll right) -->
+          <div class="mq mq-right" aria-label="高校客户">
+            <div class="mq-track" id="mqRow2"></div>
+          </div>
+        </div>
+        <p class="tw-note">以上展示为 api.lmuai.com 部分已开具企业/科研服务发票的真实客户机构，排序不分先后，仅作服务事实说明；相关商标及标识归各权利方所有。</p>
       </div>
     </div>
   </section>
@@ -635,6 +684,49 @@ document.addEventListener('click', e => {
     renderProcs();
   }
 });
+
+/* 6. Trusted Clients Dual-Row Marquee (real invoiced clients from api.lmuai.com) */
+(function(){
+  const row1 = [
+    { src: 'images/clients/cas.png',           alt: '中国科学院计算技术研究所', name: '计算技术研究所', sub: '中国科学院', cls: 'wide' },
+    { src: 'images/clients/unitedimaging.png', alt: '联影医疗',                 name: '',               sub: '',           cls: 'wide' },
+    { src: 'images/clients/pumch.png',         alt: '北京协和医院',             name: '北京协和医院',   sub: '医学科学院', cls: 'crest' },
+    { src: 'images/clients/lanpec.png',        alt: '蓝科高新',                 name: '',               sub: '国机集团旗下', cls: 'wide' },
+    { src: 'images/clients/dbappsecurity.png', alt: '安恒信息',                 name: '安恒信息',       sub: '科创板上市', cls: 'crest' },
+    { src: 'images/clients/didi.png',          alt: '滴滴',                     name: '滴滴',           sub: '出行科技',   cls: 'crest' },
+    { src: 'images/clients/cas.png',           alt: '中国科学院自动化研究所',   name: '自动化研究所',   sub: '中国科学院', cls: 'wide' },
+    { src: 'images/clients/maxvision.svg',     alt: '盛视科技',                 name: '',               sub: '',           cls: 'wide' },
+    { src: 'images/clients/lenovo.svg',        alt: '联想',                     name: '联想',           sub: '全球科技企业', cls: 'crest' },
+    { src: 'images/clients/tongcheng.png',     alt: '同程旅行',                 name: '',               sub: '',           cls: 'wide' },
+    { src: 'images/clients/qihoo360.png',      alt: '360 数字安全',             name: '',               sub: '数字安全',   cls: 'wide' },
+    { src: 'images/clients/cas.png',           alt: '中国科学院物理研究所',     name: '物理研究所',     sub: '中国科学院', cls: 'wide' },
+    { src: 'images/clients/deepglint.svg',     alt: '格灵深瞳',                 name: '格灵深瞳',       sub: '科创板 AI',  cls: 'crest' },
+    { src: 'images/clients/uniubi.svg',        alt: '宇泛智能',                 name: '',               sub: 'AIoT',       cls: 'wide' },
+    { src: 'images/clients/winning.png',       alt: '卫宁健康',                 name: '',               sub: '医疗信息',   cls: 'wide' }
+  ];
+  const row2 = [
+    { src: 'images/clients/tsinghua.png', alt: '清华大学',         name: '',             sub: '',         cls: 'wide' },
+    { src: 'images/clients/pku.png',      alt: '北京大学',         name: '北京大学',     sub: 'C9 / 985', cls: 'crest' },
+    { src: 'images/clients/sjtu.png',     alt: '上海交通大学',     name: '上海交通大学', sub: 'C9 / 985', cls: 'crest' },
+    { src: 'images/clients/fudan.png',    alt: '复旦大学',         name: '',             sub: '',         cls: 'wide' },
+    { src: 'images/clients/zju.png',      alt: '浙江大学',         name: '',             sub: '',         cls: 'wide' },
+    { src: 'images/clients/ustc.png',     alt: '中国科学技术大学', name: '',             sub: '',         cls: 'wide' },
+    { src: 'images/clients/nju.png',      alt: '南京大学',         name: '',             sub: '',         cls: 'wide' },
+    { src: 'images/clients/hit.png',      alt: '哈尔滨工业大学',   name: '',             sub: '',         cls: 'wide' },
+    { src: 'images/clients/scu.png',      alt: '四川大学',         name: '',             sub: '',         cls: 'wide' },
+    { src: 'images/clients/xjtu.png',     alt: '西安交通大学',     name: '',             sub: '',         cls: 'wide' },
+    { src: 'images/clients/whu.png',      alt: '武汉大学',         name: '',             sub: '',         cls: 'wide' },
+    { src: 'images/clients/nankai.png',   alt: '南开大学',         name: '',             sub: '',         cls: 'wide' }
+  ];
+  function cardHtml(it, dup) {
+    const info = it.name ? `<div class="cl-info"><b>${it.name}</b>${it.sub ? `<span>${it.sub}</span>` : ''}</div>` : '';
+    return `<div class="cl-card ${it.cls}${dup ? ' mq-dup' : ''}"${dup ? ' aria-hidden="true"' : ''}><img src="${it.src}" alt="${dup ? '' : it.alt}" loading="lazy">${info}</div>`;
+  }
+  const el1 = document.getElementById('mqRow1');
+  const el2 = document.getElementById('mqRow2');
+  if (el1) el1.innerHTML = row1.map(it => cardHtml(it, false)).join('') + row1.map(it => cardHtml(it, true)).join('');
+  if (el2) el2.innerHTML = row2.map(it => cardHtml(it, false)).join('') + row2.map(it => cardHtml(it, true)).join('');
+})();
 </script>
 </body>
 </html>
