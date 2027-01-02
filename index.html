@@ -203,7 +203,7 @@
         <button class="rt" data-r="seo" type="button">SEO/GEO 操盘手与多渠道分发</button>
         <button class="rt" data-r="kb" type="button">企业知识库 RAG 与多端接入</button>
       </div>
-      <div class="pipe3" id="pipe3"></div>
+      <div class="ag-wb" id="pipe3"></div>
     </div>
   </section>
 
@@ -617,69 +617,223 @@ function setL(k) {
 }
 setL('ecom');
 
-/* 4. LMU Agent RAG */
-const RG = {
-  geo: {
-    h1: '01 · 官网审计与出题',
-    h2: '02 · AI 可见度与差距',
-    h3: '03 · 定向复测归因',
-    d: [
-      ['官网 GEO 技术审计', '免费 · 爬虫与结构'],
-      ['五类意图出题', '品牌/品类/对比/推荐/风险'],
-      ['主流 AI 搜索监测', '豆包 / DeepSeek / Kimi 等']
+/* 4. LMU Agent Interactive Workbench */
+const agState = { tab: 'geo', gphase: 'after', channel: 'zhihu', kbMode: 'in', activeCite: '1' };
+const GEO_DATA = {
+  before: {
+    score: 64, vis: 15, badge: '优化前基线 · n=39', isAfter: false,
+    chks: [
+      ['AI 爬虫放行 / robots', '待优化', 'warn'],
+      ['结构化 Schema 标记', '缺失', 'warn'],
+      ['品牌口径一致性', '待统一', 'warn'],
+      ['核心页摘要可达', '正常', 'ok']
     ],
-    h: [
-      ['未点名可见度监测', '联网 + 记忆双口径', '92%'],
-      ['竞品信源引用情报', '定位 AI 正在引用谁', '86%'],
-      ['低分页转改写选题', '差距直连写稿队列', '95%']
-    ],
-    t: '查得清、改得准、复测可对比',
-    p: '免费诊断官网 AI 爬虫可抓取性与品牌口径一致性<span class="cite">[1]</span>，锁定豆包、DeepSeek、Kimi、通义千问、智谱 GLM 与腾讯元宝等引擎中的高价值差距；发稿后自动定向复测并输出前后对比<span class="cite">[2]</span>。'
+    eng: [['豆包', 18], ['DeepSeek', 21], ['Kimi', 14], ['通义千问', 16], ['智谱 GLM', 11], ['腾讯元宝', 10]],
+    srcs: [
+      ['行业问答帖', '竞品占据前排推荐位', '62%'],
+      ['第三方评测页', '缺少己方实测对比数据', '28%'],
+      ['官方帮助文档', '抓取入口未完全放开', '10%']
+    ]
   },
-  seo: {
-    h1: '01 · 选题底稿与质检',
-    h2: '02 · 多渠道规则改写',
-    h3: '03 · 记忆沉淀与自动化',
-    d: [
-      ['差距一键转选题', '附 AI 引用信源证据'],
-      ['7 项 100 分质量门', '自动评分 · 按建议优化'],
-      ['双层记忆系统', '项目记忆 + 全局记忆']
+  after: {
+    score: 94, vis: 42, badge: '较基线 +27% · 复测', isAfter: true,
+    chks: [
+      ['AI 爬虫放行 / robots', '已通过', 'ok'],
+      ['结构化 Schema 标记', '已补齐', 'ok'],
+      ['品牌口径一致性', '98% 对齐', 'ok'],
+      ['核心页摘要可达', '正常', 'ok']
     ],
-    h: [
-      ['知乎 / 简书体验体', '无外链合规改写', '96%'],
-      ['CSDN / 掘金技术体', '代码块与关键词结构', '94%'],
-      ['自定义渠道与拒稿重写', '拒因自动沉淀记忆', '91%']
-    ],
-    t: '越用越懂业务的 SEO/GEO 操盘手',
-    p: '按渠道规则自动生成多平台版本，审核被拒可按拒因一键重写并写入项目记忆<span class="cite">[1]</span>，下一篇不再踩坑；内置 lmu CLI 与 MCP 服务，可直接接入 AI 工具链自动跑完增长闭环<span class="cite">[2]</span>。'
-  },
-  kb: {
-    h1: '01 · 全站采集与去重',
-    h2: '02 · 建库与命中调优',
-    h3: '03 · 服务号与 API 集成',
-    d: [
-      ['网页单页 / 全站抓取', '上限 200 页 · 遵循 robots'],
-      ['文档切片与 AI 拆 QA', '结构化条目自动加工'],
-      ['4 层去重与瘦身', '入库拦截 + MMR 检索去重']
-    ],
-    h: [
-      ['4 步零代码建助手', '自动建库 + 资料导入', '98%'],
-      ['RAG 命中测试台', '检索相关性实时调优', '95%'],
-      ['试聊纠偏可溯源', '严控知识边界防幻觉', '92%']
-    ],
-    t: '知识资产化，一键接入业务全渠道',
-    p: '将企业官网与私有文档沉淀为可溯源智能体，支持绑定已认证微信服务号自动接待、生成免登录分享聊天窗<span class="cite">[1]</span>，并提供兼容 OpenAI 流式协议的知识库与对话 API 无缝嵌入业务系统<span class="cite">[2]</span>。'
+    eng: [['豆包', 48], ['DeepSeek', 54], ['Kimi', 38], ['通义千问', 41], ['智谱 GLM', 34], ['腾讯元宝', 37]],
+    srcs: [
+      ['官网文档与 FAQ', '结构化摘要被直接引用', '44%'],
+      ['知乎深度评测', '无外链合规体高权重', '36%'],
+      ['CSDN / 掘金实测', '代码与参数证据被采信', '20%']
+    ]
   }
 };
-function setR(k) {
-  document.querySelectorAll('.rt').forEach(b => b.classList.toggle('active', b.dataset.r === k));
-  const r = RG[k];
-  document.getElementById('pipe3').innerHTML = `
-    <div class="pc"><div class="pc-h">${r.h1}</div>${r.d.map(([n, s]) => `<div class="dr"><strong>${n}</strong><span>${s}</span></div>`).join('')}</div>
-    <div class="pc"><div class="pc-h">${r.h2}</div>${r.h.map(([t, l, p]) => `<div class="hit"><div class="ht"><span>${t}</span><span>${l}</span></div><div class="hb"><i style="width:${p}"></i></div></div>`).join('')}</div>
-    <div class="pc"><div class="pc-h">${r.h3}</div><h3>${r.t}</h3><p>${r.p}</p><span style="font:600 11.5px var(--sans);color:var(--muted)">生成式 AI 备案号：Beijing-LMUAI-20251201S0138</span></div>`;
+const SEO_CHANNELS = {
+  zhihu: {
+    label: '知乎体验体',
+    chips: ['无外链合规', '第一人称实测', '结论前置'],
+    title: '实测 30 天企业知识库选型：为什么可溯源比「答得多」更重要',
+    body: '很多团队上线 AI 客服两周后就撤回了，核心不是模型不够聪明，而是回答没法核对出处。我们把 180 页文档切块并开启边界拒答后，误答率明显下降，客服核查时间也省掉一大半。',
+    mem: '已避开上次平台拒因「正文含导流链接与绝对化用语」，自动改写为客观体验表述。'
+  },
+  csdn: {
+    label: 'CSDN 技术体',
+    chips: ['代码块结构', '关键词覆盖', '参数可复现'],
+    title: '企业级 RAG 知识库去重与 MMR 检索调优实战（附接口示例）',
+    body: '全站抓取 200 页文档后常见问题是切片冗余导致召回重复。通过「入库哈希拦截 + 语义合并 + MMR 检索重排」4 层瘦身，并透出 OpenAI 兼容流式接口，可将业务问答命中率稳定在 95% 以上。',
+    mem: '已按技术社区偏好自动补齐步骤编号、指标口径与接口字段说明。'
+  },
+  site: {
+    label: '官网 GEO 专栏',
+    chips: ['Schema 摘要', '口径一致', '直连复测'],
+    title: '企业如何系统提升在主流 AI 搜索中的品牌可见度与引用率',
+    body: 'GEO 的关键不是批量铺稿，而是先完成官网爬虫与结构化诊断，找出未点名场景下的高价值差距，再以可核验的数据事实发布到高信源渠道，发稿后 7/14 天定向复测归因。',
+    mem: '已自动对齐备案号、双主体名称与产品口径，避免各渠道描述不一致。'
+  }
+};
+const SEO_GATES = [
+  ['结论前置', 96], ['事实证据', 95], ['结构清晰', 94], ['关键词布局', 92],
+  ['品牌口径', 98], ['可读性', 91], ['平台合规', 96]
+];
+function setAgentCite(cid) {
+  agState.activeCite = cid;
+  document.querySelectorAll('#pipe3 .ag-cite[data-cite]').forEach(el => {
+    el.classList.toggle('active', el.dataset.cite === cid);
+  });
+  document.querySelectorAll('#pipe3 .ag-chunk[data-chunk]').forEach(el => {
+    el.classList.toggle('hl', el.dataset.chunk === cid);
+  });
 }
-setR('geo');
+function renderAgent() {
+  document.querySelectorAll('.rt').forEach(b => b.classList.toggle('active', b.dataset.r === agState.tab));
+  const box = document.getElementById('pipe3');
+  if (agState.tab === 'geo') {
+    const g = GEO_DATA[agState.gphase];
+    const C = 213.6;
+    const off = (C * (1 - g.score / 100)).toFixed(1);
+    box.innerHTML = `
+      <div class="ag-bar">
+        <span class="ag-bar-t"><i></i>AI 搜索可见度 · 基线与复测对比仪（演示数据）</span>
+        <div class="ag-seg" role="tablist">
+          <button type="button" class="ag-sb${agState.gphase === 'before' ? ' active' : ''}" data-gphase="before">优化前基线</button>
+          <button type="button" class="ag-sb${agState.gphase === 'after' ? ' active' : ''}" data-gphase="after">发稿复测后</button>
+        </div>
+      </div>
+      <div class="ag-grid3">
+        <div class="ag-col">
+          <div class="ag-h">01 · 官网 GEO 技术体检 <span>免费诊断</span></div>
+          <div class="ag-ring-wrap">
+            <div class="ag-ring">
+              <svg viewBox="0 0 82 82" aria-hidden="true">
+                <circle class="trk" cx="41" cy="41" r="34"></circle>
+                <circle class="val" cx="41" cy="41" r="34" stroke-dasharray="${C}" stroke-dashoffset="${off}"></circle>
+              </svg>
+              <div class="ag-ring-n">${g.score}</div>
+            </div>
+            <div class="ag-ring-meta">
+              <b>${g.isAfter ? '抓取与结构已达标' : '存在 3 项技术阻碍'}</b>
+              <small>爬虫 · Schema · 口径一致性</small>
+              <span class="ag-delta${g.isAfter ? '' : ' base'}">${g.isAfter ? '▲ 较基线 +30 分' : '基线初始诊断'}</span>
+            </div>
+          </div>
+          <div class="ag-chks">${g.chks.map(([n, l, c]) => `<div class="ag-chk"><span>${n}</span><span class="ag-pill ${c}">${l}</span></div>`).join('')}</div>
+        </div>
+        <div class="ag-col">
+          <div class="ag-h">02 · 6 大主流 AI 引擎 <span>联网 + 记忆双口径</span></div>
+          <div class="ag-kpi">
+            <div><div class="ag-kpi-l">未点名品牌可见度</div></div>
+            <div class="ag-kpi-v"><b>${g.vis}%</b><span class="ag-delta${g.isAfter ? '' : ' base'}">${g.badge}</span></div>
+          </div>
+          <div class="ag-engs">${g.eng.map(([nm, v]) => `<div><div class="ag-eng-t"><b>${nm}</b><span class="${g.isAfter ? '' : 'base'}">${v}%</span></div><div class="ag-eb"><i class="${g.isAfter ? '' : 'base'}" style="width:${v}%"></i></div></div>`).join('')}</div>
+        </div>
+        <div class="ag-col">
+          <div>
+            <div class="ag-h">03 · 信源引用占比 <span>归因追踪</span></div>
+            <div class="ag-srcs">${g.srcs.map(([t, s, p]) => `<div class="ag-src"><div><b>${t}</b><small>${s}</small></div><em>${p}</em></div>`).join('')}</div>
+          </div>
+          <div class="ag-foot"><span>低分页自动转写稿队列</span><strong>备案 Beijing-LMUAI-20251201S0138</strong></div>
+        </div>
+      </div>`;
+  } else if (agState.tab === 'seo') {
+    const ch = SEO_CHANNELS[agState.channel];
+    box.innerHTML = `
+      <div class="ag-bar">
+        <span class="ag-bar-t"><i></i>7 项 100 分质量门 · 同一底稿按渠道规则改写</span>
+        <div class="ag-seg" role="tablist">
+          <button type="button" class="ag-sb${agState.channel === 'zhihu' ? ' active' : ''}" data-ch="zhihu">知乎体验体</button>
+          <button type="button" class="ag-sb${agState.channel === 'csdn' ? ' active' : ''}" data-ch="csdn">CSDN 技术体</button>
+          <button type="button" class="ag-sb${agState.channel === 'site' ? ' active' : ''}" data-ch="site">官网 GEO 专栏</button>
+        </div>
+      </div>
+      <div class="ag-grid2">
+        <div class="ag-col">
+          <div class="ag-h">01 · 7 项 100 分质量门 <span>自动质检</span></div>
+          <div class="ag-qhead">
+            <div class="ag-qscore"><b>94</b><span>/ 100</span></div>
+            <span class="ag-delta">✓ 通过质量门 · 可发布</span>
+          </div>
+          <div class="ag-qlist">${SEO_GATES.map(([nm, v]) => `<div class="ag-qrow"><span>${nm}</span><div class="ag-eb"><i style="width:${v}%"></i></div><em>${v}</em></div>`).join('')}</div>
+        </div>
+        <div class="ag-col">
+          <div>
+            <div class="ag-h">02 · ${ch.label}改写预览 <span>规则驱动</span></div>
+            <div class="ag-draft">
+              <div class="ag-chips">${ch.chips.map(c => `<span class="ag-chip">${c}</span>`).join('')}</div>
+              <h4>${ch.title}</h4>
+              <p>${ch.body}</p>
+            </div>
+            <div class="ag-mem"><div><b>项目记忆已生效 · 拒因自动避坑</b><span>${ch.mem}</span></div></div>
+          </div>
+          <div class="ag-foot"><span>支持自定义渠道与一键重写</span><strong>内置 lmu CLI · MCP 自动化</strong></div>
+        </div>
+      </div>`;
+  } else {
+    const isIn = agState.kbMode === 'in';
+    box.innerHTML = `
+      <div class="ag-bar">
+        <span class="ag-bar-t"><i></i>可溯源 RAG 命中与防幻觉测试台</span>
+        <div class="ag-seg" role="tablist">
+          <button type="button" class="ag-sb${isIn ? ' active' : ''}" data-kbm="in">① 常规业务问答</button>
+          <button type="button" class="ag-sb${!isIn ? ' active' : ''}" data-kbm="out">② 未收录的竞品报价多少？</button>
+        </div>
+      </div>
+      <div class="ag-grid2">
+        <div class="ag-col">
+          <div class="ag-h">01 · 召回文档切片 <span>4 层去重 · MMR 重排</span></div>
+          <div class="ag-chunks">
+            ${isIn
+              ? `<div class="ag-chunk${agState.activeCite === '1' ? ' hl' : ''}" data-chunk="1">
+                  <div class="ag-ck-t"><b>[1] /docs/crawl-spec.md</b><span>相关度 0.91</span></div>
+                  <p>支持单页与全站抓取（单次上限 200 页），默认遵循 robots 协议，并对网页正文执行 4 层去重与语义切片瘦身。</p>
+                </div>
+                <div class="ag-chunk${agState.activeCite === '2' ? ' hl' : ''}" data-chunk="2">
+                  <div class="ag-ck-t"><b>[2] /docs/deploy-channels.md</b><span>相关度 0.86</span></div>
+                  <p>建库完成后可一键绑定已认证微信服务号自动接待、生成免登录分享聊天窗，或通过 OpenAI 兼容流式 API 嵌入业务系统。</p>
+                </div>`
+              : `<div class="ag-chunk low">
+                  <div class="ag-ck-t"><b>[1] /docs/pricing.md</b><span>相关度 0.21（低于阈值）</span></div>
+                  <p>仅收录本企业公开计费与套餐说明，未包含任何第三方竞品报价明细。</p>
+                </div>
+                <div class="ag-chunk low">
+                  <div class="ag-ck-t"><b>[2] /docs/faq.md</b><span>相关度 0.14（低于阈值）</span></div>
+                  <p>知识库边界策略要求：最高相关度低于 0.55 时禁止自由发挥编造答案。</p>
+                </div>`
+            }
+          </div>
+        </div>
+        <div class="ag-col">
+          <div>
+            <div class="ag-h">02 · 智能体回答与溯源 <span>${isIn ? '严格引用模式' : '边界保护生效'}</span></div>
+            ${isIn
+              ? `<div class="ag-ans">
+                  <div class="ag-ans-q">提问：全站建库最多支持抓多少页？建好后能接哪些渠道？</div>
+                  <p>单次全站抓取上限为 <strong>200 页</strong>，遵循 robots 并自动完成 4 层去重<button type="button" class="ag-cite${agState.activeCite === '1' ? ' active' : ''}" data-cite="1">[1]</button>。建好后可直接绑定<strong>已认证微信服务号</strong>、生成<strong>免登录分享聊天窗</strong>，或调用<strong>兼容 OpenAI 流式协议 API</strong> 接入现有系统<button type="button" class="ag-cite${agState.activeCite === '2' ? ' active' : ''}" data-cite="2">[2]</button>。</p>
+                  <div class="ag-ans-hint">点击或悬停 [1] [2] 可联动高亮左侧来源切片。</div>
+                </div>`
+              : `<div class="ag-refuse">
+                  <b>⚠ 已触发知识边界保护（主动拒答防幻觉）</b>
+                  <p>未在当前企业知识库中检索到可核验的竞品报价信息（最高相关度 0.21 &lt; 阈值 0.55）。为避免提供不实数据，系统已拒绝臆测，建议补充相关资料或转人工商务确认。</p>
+                </div>`
+            }
+            <div class="ag-chans">
+              <span class="ag-chan"><i></i>微信服务号</span>
+              <span class="ag-chan"><i></i>免登分享窗</span>
+              <span class="ag-chan"><i></i>OpenAI 兼容 API</span>
+            </div>
+          </div>
+          <div class="ag-foot"><span>4 步零代码建助手 · 试聊可纠偏</span><strong>备案 Beijing-LMUAI-20251201S0138</strong></div>
+        </div>
+      </div>`;
+  }
+}
+function setR(k) {
+  agState.tab = k;
+  renderAgent();
+}
+renderAgent();
 
 /* 4. LMU Enterprise */
 const EN = {
@@ -853,6 +1007,10 @@ document.addEventListener('click', e => {
     document.getElementById('lkLb').classList.remove('open');
   }
   const rt = e.target.closest('.rt'); if (rt) setR(rt.dataset.r);
+  const gp = e.target.closest('.ag-sb[data-gphase]'); if (gp) { agState.gphase = gp.dataset.gphase; renderAgent(); }
+  const ch = e.target.closest('.ag-sb[data-ch]'); if (ch) { agState.channel = ch.dataset.ch; renderAgent(); }
+  const km = e.target.closest('.ag-sb[data-kbm]'); if (km) { agState.kbMode = km.dataset.kbm; agState.activeCite = '1'; renderAgent(); }
+  const ct = e.target.closest('.ag-cite[data-cite]'); if (ct) setAgentCite(ct.dataset.cite);
   const et = e.target.closest('.et'); if (et) setE(et.dataset.e);
   const pr = e.target.closest('.md-row[data-pid]');
   if (pr) {
@@ -871,6 +1029,10 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') document.getElementById('lkLb').classList.remove('open');
+});
+document.getElementById('pipe3').addEventListener('mouseover', e => {
+  const ct = e.target.closest('.ag-cite[data-cite]');
+  if (ct) setAgentCite(ct.dataset.cite);
 });
 
 /* 6. Trusted Clients Dual-Row Marquee (real invoiced clients from api.lmuai.com) */
