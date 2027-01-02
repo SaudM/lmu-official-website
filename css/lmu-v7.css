@@ -27,11 +27,12 @@ header{
   font:700 10px/1 var(--mono);letter-spacing:.12em;color:#c7d2fe;
   background:rgba(99,102,241,.18);border:1px solid rgba(129,140,248,.38);padding:4px 7px;
 }
-.bmark{width:18px;height:18px;border:1.6px solid rgba(255,255,255,.85);display:grid;place-items:center}
-.bmark i{width:6px;height:6px;background:var(--api-glow);box-shadow:0 0 8px rgba(129,140,248,.65);display:block}
+.bmark{width:23px;height:23px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.bmark svg{width:100%;height:100%;display:block}
+.bmark .bm-hex{fill:#e91e53}
+.bmark .bm-core{fill:#ffffff}
 footer .brand{color:var(--ink)}
-footer .bmark{border-color:var(--ink)}
-footer .bmark i{background:var(--api);box-shadow:none}
+footer .bmark .bm-core{fill:#0a0b0e}
 footer .brand-badge{color:var(--api);background:var(--api-soft);border-color:rgba(79,70,229,.26)}
 .nav-m{display:flex;gap:18px;font:600 12.5px var(--sans);color:rgba(255,255,255,.68)}
 .nav-m a{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
