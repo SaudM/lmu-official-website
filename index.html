@@ -531,12 +531,12 @@ function mountVisibleCanvas(cv, drawFn) {
     ctx.translate(cx, cy);
     for (let k = 0; k < 2; k++) {
       ctx.save();
-      ctx.rotate((k === 0 ? 0.36 : -0.48) + mx * 0.4 + t * (k === 0 ? 0.055 : -0.038));
+      ctx.rotate((k === 0 ? 0.36 : -0.48) + mx * 0.4 + t * (k === 0 ? 0.035 : -0.025));
       const rxO = rad * (k === 0 ? 1.15 : 1.03), ryO = rad * (k === 0 ? 0.34 : 0.26);
       ctx.strokeStyle = k === 0 ? 'rgba(129,140,248,0.34)' : 'rgba(199,210,254,0.16)';
       ctx.lineWidth = k === 0 ? 1.15 : 0.85;
       ctx.beginPath(); ctx.ellipse(0, 0, rxO, ryO, 0, 0, Math.PI * 2); ctx.stroke();
-      const ang = t * (k === 0 ? 0.68 : -0.5) + k * 2.1;
+      const ang = t * (k === 0 ? 0.42 : -0.30) + k * 2.1;
       const sx = Math.cos(ang) * rxO, sy = Math.sin(ang) * ryO;
       ctx.fillStyle = 'rgba(129,140,248,0.32)';
       ctx.beginPath(); ctx.arc(sx, sy, 7, 0, Math.PI * 2); ctx.fill();
@@ -563,7 +563,7 @@ function mountVisibleCanvas(cv, drawFn) {
       ctx.strokeStyle = hotEdge ? `rgba(129,140,248,${al * 2.5})` : `rgba(148,163,184,${al * 1.15})`;
       ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
       if (hotEdge && idx % 5 === 0) {
-        const u = (t * 0.58 + idx * 0.17) % 1;
+        const u = (t * 0.36 + idx * 0.17) % 1;
         ctx.fillStyle = 'rgba(199,210,254,0.92)';
         ctx.beginPath(); ctx.arc(pa.x + (pb.x - pa.x) * u, pa.y + (pb.y - pa.y) * u, 2.0, 0, Math.PI * 2); ctx.fill();
       }
@@ -579,16 +579,16 @@ function mountVisibleCanvas(cv, drawFn) {
         ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2); ctx.fill();
       }
     }
-    if (!isStatic) t += 0.013;
+    if (!isStatic) t += 0.0055;
   });
 })();
 
 /* 1b. #p01 API Gateway Optical Fiber Stream */
 (function(){
   const cv = document.getElementById('topoFx');
-  const pkts = Array.from({ length: 36 }, (_, i) => ({
+  const pkts = Array.from({ length: 18 }, (_, i) => ({
     u: (i * 0.137) % 1,
-    spd: 0.0022 + (i % 5) * 0.00055,
+    spd: 0.00095 + (i % 4) * 0.00022,
     lane: i % 8,
     size: 1.5 + (i % 3) * 0.45
   }));
@@ -648,7 +648,7 @@ function mountVisibleCanvas(cv, drawFn) {
         const by = h * v + my * (u - 0.5);
         const wave = Math.sin(u * 6.0 + t * 0.9) * Math.cos(v * 4.8 - t * 0.7) * 9;
         const dist = Math.hypot(bx - pxC, by - pyC);
-        const ripple = dist < 170 ? Math.sin(dist * 0.065 - t * 3.5) * (1 - dist / 170) * 14 : 0;
+        const ripple = dist < 170 ? Math.sin(dist * 0.065 - t * 1.6) * (1 - dist / 170) * 14 : 0;
         row.push({ x: bx, y: by + wave + ripple });
       }
       grid.push(row);
@@ -669,7 +669,7 @@ function mountVisibleCanvas(cv, drawFn) {
       ctx.fillStyle = hot ? 'rgba(15,118,110,0.28)' : 'rgba(15,118,110,0.14)';
       ctx.beginPath(); ctx.arc(pt.x, pt.y, hot ? 2.1 : 1.25, 0, Math.PI * 2); ctx.fill();
     }
-    if (!isStatic) t += 0.014;
+    if (!isStatic) t += 0.005;
   });
 })();
 
@@ -681,25 +681,25 @@ function mountVisibleCanvas(cv, drawFn) {
     targetHeat = Math.max(0, Math.min(1, (sysCpu - 22) / 56));
     cv.dataset.thermal = targetHeat > 0.35 ? 'warm' : 'cool';
   };
-  const ps = Array.from({ length: 52 }, (_, i) => ({
+  const ps = Array.from({ length: 32 }, (_, i) => ({
     x: ((i * 73) % 100) / 100,
     y: ((i * 41) % 100) / 100,
     r: 1.8 + (i % 4) * 0.85,
     ph: i * 0.7,
-    vy: 0.0009 + (i % 5) * 0.00038
+    vy: 0.00045 + (i % 4) * 0.00018
   }));
   cv.dataset.thermal = 'warm';
   mountVisibleCanvas(cv, (ctx, w, h, isStatic) => {
     ctx.clearRect(0, 0, w, h);
-    curHeat += (targetHeat - curHeat) * (isStatic ? 1 : 0.06);
-    const spdMul = 0.28 + curHeat * 1.9;
+    curHeat += (targetHeat - curHeat) * (isStatic ? 1 : 0.035);
+    const spdMul = 0.16 + curHeat * 0.95;
     const red = Math.round(15 + curHeat * (217 - 15));
     const grn = Math.round(118 + curHeat * (119 - 118));
     const blu = Math.round(110 + curHeat * (6 - 110));
     const alpha = 0.16 + curHeat * 0.14;
     for (const p of ps) {
       if (!isStatic) {
-        p.ph += 0.025 * spdMul;
+        p.ph += 0.012 * spdMul;
         p.y -= p.vy * spdMul;
         if (p.y < -0.04) p.y = 1.04;
       }
@@ -972,9 +972,9 @@ function mountGeoStageCanvas(cv) {
   if (!cv) return;
   let morph = agState.gphase === 'after' ? 1 : 0;
   geoMorphTarget = morph;
-  const pkts = Array.from({ length: 48 }, (_, i) => ({
+  const pkts = Array.from({ length: 22 }, (_, i) => ({
     u: (i * 0.173) % 1,
-    spd: 0.0042 + (i % 6) * 0.0007,
+    spd: 0.0014 + (i % 4) * 0.00028,
     src: i % 3,
     eng: i % 6,
     scatter: ((i * 29) % 100) / 100 - 0.5,
@@ -983,10 +983,10 @@ function mountGeoStageCanvas(cv) {
   mountVisibleCanvas(cv, (ctx, w, h, isStatic) => {
     ctx.clearRect(0, 0, w, h);
     if (w < 10 || h < 10) return;
-    morph += (geoMorphTarget - morph) * (isStatic ? 1 : 0.075);
+    morph += (geoMorphTarget - morph) * (isStatic ? 1 : 0.038);
     const srcX = w * 0.09, coreX = w * 0.44, coreY = h * 0.50, engX = w * 0.91;
-    const srcs = [0.26, 0.50, 0.74].map(r => [srcX, h * r]);
-    const engs = Array.from({ length: 6 }, (_, i) => [engX, h * (0.16 + i * 0.136)]);
+    const srcs = [0.30, 0.50, 0.70].map(r => [srcX, h * r]);
+    const engs = Array.from({ length: 6 }, (_, i) => [engX, h * (0.26 + i * 0.096)]);
 
     ctx.strokeStyle = 'rgba(45,212,191,0.045)';
     ctx.lineWidth = 1;
@@ -1022,7 +1022,7 @@ function mountGeoStageCanvas(cv) {
       ctx.strokeStyle = `rgba(45,212,191,${((1 - geoWave) * 0.65).toFixed(3)})`;
       ctx.lineWidth = 2.2 * (1 - geoWave * 0.6);
       ctx.beginPath(); ctx.arc(coreX, coreY, rad, 0, Math.PI * 2); ctx.stroke();
-      if (!isStatic) geoWave = geoWave + 0.022 < 1 ? geoWave + 0.022 : 0;
+      if (!isStatic) geoWave = geoWave + 0.011 < 1 ? geoWave + 0.011 : 0;
     }
 
     for (const p of pkts) {
@@ -1111,8 +1111,8 @@ function updateGeoPhase(phase, animate) {
   const ringVal = document.getElementById('geoRingVal');
   if (ringVal) ringVal.setAttribute('stroke-dashoffset', off);
   if (animate) {
-    tweenNum(document.getElementById('geoScoreNum'), g.score, '', 520);
-    tweenNum(document.getElementById('geoVisNum'), g.vis, '%', 560);
+    tweenNum(document.getElementById('geoScoreNum'), g.score, '', 820);
+    tweenNum(document.getElementById('geoVisNum'), g.vis, '%', 860);
   } else {
     const sEl = document.getElementById('geoScoreNum'); if (sEl) sEl.textContent = String(g.score);
     const vEl = document.getElementById('geoVisNum'); if (vEl) vEl.textContent = g.vis + '%';
@@ -1139,7 +1139,7 @@ function updateGeoPhase(phase, animate) {
         const sp = rows[i].querySelector('.ag-eng-t span');
         const bar = rows[i].querySelector('.ag-eb i');
         sp.className = g.isAfter ? '' : 'base';
-        if (animate) tweenNum(sp, v, '%', 520 + i * 35);
+        if (animate) tweenNum(sp, v, '%', 760 + i * 45);
         else sp.textContent = v + '%';
         bar.className = g.isAfter ? '' : 'base';
         bar.style.width = v + '%';
@@ -1536,7 +1536,7 @@ document.addEventListener('click', e => {
   if (e.target.id === 'geoReplayBtn') {
     if (geoReplayTimer) clearTimeout(geoReplayTimer);
     updateGeoPhase('before', true);
-    geoReplayTimer = setTimeout(() => { geoReplayTimer = 0; updateGeoPhase('after', true); }, 1500);
+    geoReplayTimer = setTimeout(() => { geoReplayTimer = 0; updateGeoPhase('after', true); }, 2200);
   }
   const ch = e.target.closest('.ag-sb[data-ch]'); if (ch) { agState.channel = ch.dataset.ch; renderAgent(); }
   const km = e.target.closest('.ag-sb[data-kbm]'); if (km) { agState.kbMode = km.dataset.kbm; agState.activeCite = '1'; renderAgent(); }
