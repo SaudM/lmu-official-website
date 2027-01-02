@@ -695,10 +695,6 @@ footer{padding:52px 0 32px;background:var(--fog);border-top:1px solid var(--line
   -webkit-mask-image:radial-gradient(ellipse 80% 78% at 78% 36%,#000 22%,transparent 82%);
   mask-image:radial-gradient(ellipse 80% 78% at 78% 36%,#000 22%,transparent 82%);
 }
-.mac-fx{
-  -webkit-mask-image:radial-gradient(ellipse 88% 84% at 52% 56%,#000 25%,transparent 88%);
-  mask-image:radial-gradient(ellipse 88% 84% at 52% 56%,#000 25%,transparent 88%);
-}
 .res-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px}
 .res-card{
   display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
