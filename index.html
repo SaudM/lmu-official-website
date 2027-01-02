@@ -720,7 +720,7 @@ document.addEventListener('click', e => {
   ];
   function cardHtml(it, dup) {
     const info = it.name ? `<div class="cl-info"><b>${it.name}</b>${it.sub ? `<span>${it.sub}</span>` : ''}</div>` : '';
-    return `<div class="cl-card ${it.cls}${dup ? ' mq-dup' : ''}"${dup ? ' aria-hidden="true"' : ''}><img src="${it.src}" alt="${dup ? '' : it.alt}" loading="lazy">${info}</div>`;
+    return `<div class="cl-card ${it.cls}${dup ? ' mq-dup' : ''}"${dup ? ' aria-hidden="true"' : ''}><img src="${it.src}" alt="${dup ? '' : it.alt}" loading="eager" decoding="async">${info}</div>`;
   }
   const el1 = document.getElementById('mqRow1');
   const el2 = document.getElementById('mqRow2');
