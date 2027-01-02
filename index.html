@@ -172,7 +172,7 @@
     </div>
   </section>
 
-  <!-- PRODUCT 04: LMU Tools (Pure White Hardware Utility!) -->
+  <!-- PRODUCT 04: LMU Tools — MacUnburden (Pure White Hardware Utility) -->
   <section id="p04" class="hall hall-white p04">
     <div class="wrap">
       <div class="hall-head">
@@ -180,34 +180,51 @@
           <div class="p-kicker">
             <span class="p-code char">产品 04</span>
             <span class="p-dom">tools.lmuai.com</span>
-            <span class="p-aud">面向个人与创作者 · 免费开源精神</span>
+            <span class="p-aud">MacUnburden v0.1.2 · 源码公开 · 个人免费</span>
           </div>
-          <h2>Mac 性能释放工具 · LMU Tools</h2>
-          <p class="hall-sub">Apple Silicon 专属一键降温工具，实时监测每进程 CPU / GPU 占用，原生体积约 2MB，个人完全免费。</p>
+          <h2>MacUnburden · Mac 性能释放工具</h2>
+          <p class="hall-sub">针对 Apple Silicon（M1–M4）发烫与风扇狂转打造。读取 AGX 显卡驱动记账，免 sudo 实测每进程 GPU 占用（连活动监视器都不显示），按三级安全分级一键优雅释放 CPU / GPU 负载。</p>
         </div>
         <div class="hall-cta">
-          <a class="btn btn-blk" href="https://tools.lmuai.com/" target="_blank" rel="noopener">立即下载 ↗</a>
+          <a class="btn" href="https://github.com/LMU-AI/MacUnburden" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+          <a class="btn btn-blk" href="https://tools.lmuai.com/" target="_blank" rel="noopener">免费下载 DMG ↗</a>
         </div>
       </div>
 
       <div class="tool-grid">
         <div class="mac-dash">
           <div class="md-top">
-            <b id="mdStatus">系统负载状态 · 偏高</b>
-            <button class="btn btn-blk" id="coolBtn" type="button" style="padding:6px 14px;font-size:12px">模拟一键降温</button>
+            <b id="mdStatus"><i class="md-dot" id="mdDot"></i><span>MacUnburden · 检测到高负载进程</span></b>
+            <button class="btn" id="resetToolBtn" type="button" style="padding:6px 12px;font-size:12px;display:none">重置演示</button>
+          </div>
+          <div class="md-metrics" id="mdMetrics"></div>
+          <div class="md-head">
+            <span></span><span>进程与归属应用</span><span>安全分级</span><span>CPU</span><span>GPU</span>
           </div>
           <div id="procList"></div>
+          <div class="md-foot">
+            <span id="mdSummary"></span>
+            <button class="btn btn-blk" id="coolBtn" type="button" style="padding:7px 16px;font-size:12.5px">一键释放</button>
+          </div>
         </div>
         <div>
-          <h3 style="margin:0 0 10px;font-size:24px;letter-spacing:-.02em">轻量、安全、不误杀</h3>
-          <p style="margin:0;color:var(--ink2);font-size:14.8px;line-height:1.75">精准识别后台异常吃 GPU 与 CPU 的高负载进程，通过三级安全分级保护系统核心进程，让笔记本瞬间恢复安静流畅。</p>
-          <div class="t-specs">
-            <div><span>应用体积</span><b>约 2 MB 原生</b></div>
-            <div><span>芯片适配</span><b>Apple Silicon</b></div>
-            <div><span>安全保护</span><b>三级分级防误杀</b></div>
-            <div><span>授权方式</span><b>个人永久免费</b></div>
+          <h3 style="margin:0 0 10px;font-size:23px;line-height:1.28;letter-spacing:-.02em">活动监视器看不到的每进程 GPU%，免 sudo 实测</h3>
+          <p style="margin:0;color:var(--ink2);font-size:14.5px;line-height:1.75">通过读取 Apple Silicon 的 AGX 显卡驱动进程记账，免 sudo、免关 SIP 拿到真实每进程 GPU%；自动将 Helper 归属到父应用，系统核心进程禁止勾选，确认后以 SIGTERM 优雅释放。</p>
+          <div class="t-cmp">
+            <div class="t-cmp-r"><span>系统活动监视器</span><b>无每进程 GPU% · 逐个手动结束</b></div>
+            <div class="t-cmp-r"><span>powermetrics / task_info</span><b>M 芯片失效或恒为 0</b></div>
+            <div class="t-cmp-r hi"><span>MacUnburden（AGX 记账）</span><b>免 sudo 实测 GPU% · 批量安全释放</b></div>
           </div>
-          <a class="btn" href="https://tools.lmuai.com/" target="_blank" rel="noopener">前往 tools.lmuai.com ↗</a>
+          <div class="t-specs">
+            <div><span>最新版本与体积</span><b>v0.1.2 · 1.9 MB 原生</b></div>
+            <div><span>芯片与系统</span><b>macOS 14+ · M1–M4</b></div>
+            <div><span>权限与安全</span><b>免 sudo · 三级防误杀</b></div>
+            <div><span>源码与授权</span><b>源码公开 · 个人免费</b></div>
+          </div>
+          <div class="t-actions">
+            <a class="btn btn-blk" href="https://tools.lmuai.com/" target="_blank" rel="noopener">前往 tools.lmuai.com ↗</a>
+            <a class="btn" href="https://github.com/LMU-AI/MacUnburden" target="_blank" rel="noopener">查看 GitHub 源码 ↗</a>
+          </div>
         </div>
       </div>
     </div>
@@ -522,17 +539,80 @@ function setE(k) {
 }
 setE('video');
 
-/* 5. LMU Tools Cool Demo */
-let cooled = false;
+/* 5. LMU Tools — MacUnburden Interactive Simulator */
+const INIT_PROCS = [
+  { id: 'chrome', name: 'Google Chrome', sub: '自动归属 4 个 Renderer Helper', tier: 'safe', tierLabel: '可安全结束', cpu: 96, gpu: 31, mem: 18, locked: false, sel: true, released: false },
+  { id: 'render', name: '视频渲染 Helper', sub: '后台 GPU 编码进程', tier: 'safe', tierLabel: '可安全结束', cpu: 64, gpu: 58, mem: 12, locked: false, sel: true, released: false },
+  { id: 'docker', name: 'Docker 虚拟机', sub: '后台容器引擎', tier: 'warn', tierLabel: '慎重结束', cpu: 38, gpu: 0, mem: 15, locked: false, sel: false, released: false },
+  { id: 'ws', name: 'WindowServer', sub: 'macOS 窗口合成核心（锁定）', tier: 'no', tierLabel: '请勿结束', cpu: 18, gpu: 14, mem: 9, locked: true, sel: false, released: false },
+  { id: 'sys', name: 'launchd / coreaudiod', sub: '系统核心守护（锁定）', tier: 'no', tierLabel: '请勿结束', cpu: 4, gpu: 0, mem: 6, locked: true, sel: false, released: false }
+];
+let procs = INIT_PROCS.map(p => ({ ...p }));
+
 function renderProcs() {
-  const rows = cooled
-    ? [['Renderer Helper', 8, false, '安全'], ['VideoEncoderSvc', 6, false, '安全'], ['WindowServer', 11, false, '受保护'], ['Finder / System', 3, false, '受保护']]
-    : [['Renderer Helper', 86, true, '可释放'], ['VideoEncoderSvc', 72, true, '可释放'], ['WindowServer', 18, false, '受保护'], ['Finder / System', 4, false, '受保护']];
-  document.getElementById('mdStatus').textContent = cooled ? '系统负载状态 · 凉爽静音（已安全释放高负载）' : '系统负载状态 · 偏高';
-  document.getElementById('coolBtn').textContent = cooled ? '恢复高负载预览' : '模拟一键降温';
-  document.getElementById('procList').innerHTML = rows.map(([n, p, hi, tag]) =>
-    `<div class="md-row"><strong>${n}</strong><div class="md-bar"><i class="${hi ? 'hi' : ''}" style="width:${p}%"></i></div><span style="text-align:right;font:600 11.5px var(--mono);color:${hi ? '#dc2626' : '#6b7280'}">${tag}</span></div>`
-  ).join('');
+  const active = procs.filter(p => !p.released);
+  const releasedCount = procs.filter(p => p.released).length;
+  const selProcs = active.filter(p => p.sel && !p.locked);
+  const relCpu = selProcs.reduce((s, p) => s + p.cpu, 0);
+  const relGpu = selProcs.reduce((s, p) => s + p.gpu, 0);
+
+  const remCpu = active.reduce((s, p) => s + p.cpu, 0);
+  const remGpu = active.reduce((s, p) => s + p.gpu, 0);
+  const remMem = active.reduce((s, p) => s + p.mem, 0);
+  const sysCpu = Math.min(98, Math.max(8, Math.round(remCpu * 0.35 + 1)));
+  const sysGpu = Math.min(96, Math.max(4, Math.round(remGpu * 0.58 + 2)));
+  const sysMem = Math.min(95, Math.max(26, remMem + 11));
+  const isCool = sysCpu < 30 && sysGpu < 20;
+
+  const statusText = isCool
+    ? 'MacUnburden · 已安全释放高负载（凉爽静音）'
+    : (releasedCount > 0 ? 'MacUnburden · 部分释放，可继续勾选' : 'MacUnburden · 检测到高负载进程');
+  document.getElementById('mdStatus').innerHTML = `<i class="md-dot${isCool ? ' cool' : ''}" id="mdDot"></i><span>${statusText}</span>`;
+  document.getElementById('resetToolBtn').style.display = releasedCount > 0 ? 'inline-flex' : 'none';
+
+  const cls = (v, hi, wm) => v >= hi ? 'hot' : (v >= wm ? 'warm' : 'cool');
+  document.getElementById('mdMetrics').innerHTML = `
+    <div class="md-m"><span>整机 CPU</span><b class="${cls(sysCpu, 65, 30)}">${sysCpu}%</b></div>
+    <div class="md-m"><span>整机 GPU</span><b class="${cls(sysGpu, 50, 20)}">${sysGpu}%</b></div>
+    <div class="md-m"><span>内存占用</span><b class="${cls(sysMem, 75, 50)}">${sysMem}%</b></div>`;
+
+  const banner = releasedCount > 0
+    ? `<div class="md-empty">已通过 SIGTERM 优雅结束 ${releasedCount} 个进程 · 系统核心进程始终保持锁定保护</div>`
+    : '';
+  document.getElementById('procList').innerHTML = banner + active.map(p => {
+    const cb = p.locked
+      ? '<span class="md-cb lock" aria-hidden="true">×</span>'
+      : `<span class="md-cb${p.sel ? ' on' : ''}" aria-hidden="true">${p.sel ? '✓' : ''}</span>`;
+    const gpuTxt = p.gpu > 0 ? `${p.gpu}%` : '—';
+    return `<div class="md-row ${p.locked ? 'locked' : 'can'}${p.sel ? ' sel' : ''}" data-pid="${p.id}" role="checkbox" aria-checked="${p.sel}" aria-disabled="${p.locked}">
+      ${cb}
+      <div class="md-name"><strong>${p.name}</strong><small>${p.sub}</small></div>
+      <span class="md-tag ${p.tier}">${p.tierLabel}</span>
+      <span class="md-num${p.cpu >= 60 ? ' hot' : ''}">${p.cpu}%</span>
+      <span class="md-num${p.gpu > 0 ? ' gpu' : ' dim'}">${gpuTxt}</span>
+    </div>`;
+  }).join('');
+
+  const coolBtn = document.getElementById('coolBtn');
+  if (selProcs.length > 0) {
+    document.getElementById('mdSummary').innerHTML = `已选 <strong>${selProcs.length}</strong> 个 · 预计释放 CPU <strong>${relCpu}%</strong> / GPU <strong>${relGpu}%</strong>`;
+    coolBtn.textContent = '一键释放';
+    coolBtn.disabled = false;
+    coolBtn.style.opacity = '1';
+    coolBtn.dataset.mode = 'release';
+  } else if (releasedCount > 0 && active.every(p => p.locked)) {
+    document.getElementById('mdSummary').textContent = '所有可释放进程已清理完成';
+    coolBtn.textContent = '重置演示';
+    coolBtn.disabled = false;
+    coolBtn.style.opacity = '1';
+    coolBtn.dataset.mode = 'reset';
+  } else {
+    document.getElementById('mdSummary').textContent = '点击上方可安全 / 慎重结束的行进行勾选';
+    coolBtn.textContent = '一键释放';
+    coolBtn.disabled = true;
+    coolBtn.style.opacity = '.45';
+    coolBtn.dataset.mode = 'release';
+  }
 }
 renderProcs();
 
@@ -540,7 +620,20 @@ document.addEventListener('click', e => {
   const mb = e.target.closest('.mb'); if (mb) setM(mb.dataset.m);
   const rt = e.target.closest('.rt'); if (rt) setR(rt.dataset.r);
   const et = e.target.closest('.et'); if (et) setE(et.dataset.e);
-  if (e.target.id === 'coolBtn') { cooled = !cooled; renderProcs(); }
+  const pr = e.target.closest('.md-row[data-pid]');
+  if (pr) {
+    const p = procs.find(x => x.id === pr.dataset.pid);
+    if (p && !p.locked && !p.released) { p.sel = !p.sel; renderProcs(); }
+  }
+  if (e.target.id === 'resetToolBtn') { procs = INIT_PROCS.map(p => ({ ...p })); renderProcs(); }
+  if (e.target.id === 'coolBtn') {
+    if (e.target.dataset.mode === 'reset') {
+      procs = INIT_PROCS.map(p => ({ ...p }));
+    } else {
+      procs.forEach(p => { if (p.sel && !p.locked) { p.released = true; p.sel = false; } });
+    }
+    renderProcs();
+  }
 });
 </script>
 </body>
