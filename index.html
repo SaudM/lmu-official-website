@@ -410,11 +410,14 @@ function mountVisibleCanvas(cv, drawFn) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   function resize() {
     const r = host.getBoundingClientRect();
+    const nw = Math.max(1, Math.round(r.width * dpr));
+    const nh = Math.max(1, Math.round(r.height * dpr));
+    if (cv.width === nw && cv.height === nh && w === r.width && h === r.height) return;
     w = r.width; h = r.height;
-    cv.width = Math.max(1, Math.round(w * dpr));
-    cv.height = Math.max(1, Math.round(h * dpr));
+    cv.width = nw;
+    cv.height = nh;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (REDUCED_MOTION) drawFn(ctx, w, h, true);
+    drawFn(ctx, w, h, true);
   }
   function tick() {
     raf = 0;
@@ -434,7 +437,7 @@ function mountVisibleCanvas(cv, drawFn) {
     visible = entries.some(en => en.isIntersecting);
     if (visible) start();
     else if (raf) { cancelAnimationFrame(raf); raf = 0; }
-  }, { threshold: 0.01 });
+  }, { threshold: 0.01, rootMargin: '80px 0px' });
   io.observe(host);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; }
