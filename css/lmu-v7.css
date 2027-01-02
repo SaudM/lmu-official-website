@@ -208,8 +208,49 @@ h1 .hl{display:block;white-space:nowrap}
 .ag-eng-t span{font:700 11.8px var(--mono);font-variant-numeric:tabular-nums;color:var(--agent)}
 .ag-eng-t span.base{color:var(--muted)}
 .ag-eb{height:6px;background:var(--line);overflow:hidden}
-.ag-eb i{display:block;height:100%;background:var(--agent);transition:width .4s ease}
+.ag-eb i{position:relative;display:block;height:100%;background:var(--agent);transition:width .58s cubic-bezier(.22,1,.36,1),background-color .35s ease}
 .ag-eb i.base{background:#94a3b8}
+.ag-eb i:not(.base)::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);
+  transform:translateX(-100%);animation:geoShimmer 2.4s ease-in-out infinite;
+}
+@keyframes geoShimmer{0%{transform:translateX(-100%)}60%,100%{transform:translateX(120%)}}
+.ag-sb-play{color:var(--agent);border-left:1px solid var(--line);font-weight:700}
+
+/* GEO Before/After Particle Signal Stage */
+.geo-stage{
+  position:relative;height:146px;
+  background:linear-gradient(135deg,#071112 0%,#0b1a1c 58%,#0d2224 100%);
+  border-bottom:1px solid var(--line);overflow:hidden;
+}
+.geo-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.geo-hud{
+  position:relative;z-index:2;height:100%;padding:12px 20px;
+  display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;
+}
+.geo-hud-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.geo-pill{
+  display:inline-flex;align-items:center;gap:7px;padding:4px 10px;
+  font:700 11px var(--mono);letter-spacing:.05em;
+  border:1px solid rgba(45,212,191,.36);background:rgba(15,118,110,.22);color:#99f6e4;
+  transition:all .3s ease;
+}
+.geo-pill i{width:6px;height:6px;border-radius:999px;background:#2dd4bf;box-shadow:0 0 8px #2dd4bf;display:inline-block}
+.geo-stage[data-gphase="before"] .geo-pill{
+  border-color:rgba(251,191,36,.35);background:rgba(180,83,9,.22);color:#fde68a;
+}
+.geo-stage[data-gphase="before"] .geo-pill i{background:#f59e0b;box-shadow:0 0 6px #f59e0b}
+.geo-hud-stat{font:700 11.5px var(--mono);color:rgba(226,232,240,.86)}
+.geo-hud-foot{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font:600 10.5px var(--mono);color:rgba(148,163,184,.80);letter-spacing:.04em;
+}
+@media(prefers-reduced-motion:reduce){.ag-eb i::after{animation:none}}
+@media(max-width:560px){
+  .geo-stage{height:126px}
+  .geo-hud{padding:10px 14px}
+}
 .ag-srcs{display:grid;gap:0}
 .ag-src{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12.8px}
 .ag-src:last-child{border-bottom:none}

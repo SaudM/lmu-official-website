@@ -421,15 +421,18 @@ function mountVisibleCanvas(cv, drawFn) {
   }
   function tick() {
     raf = 0;
+    if (!cv.isConnected) { io.disconnect(); ro.disconnect(); return; }
     if (!visible || document.hidden) return;
     drawFn(ctx, w, h, false);
     if (!REDUCED_MOTION) raf = requestAnimationFrame(tick);
   }
   function start() {
+    if (!cv.isConnected) return;
     if (REDUCED_MOTION) { drawFn(ctx, w, h, true); return; }
     if (visible && !document.hidden && !raf) raf = requestAnimationFrame(tick);
   }
-  new ResizeObserver(resize).observe(host);
+  const ro = new ResizeObserver(resize);
+  ro.observe(host);
   const io = new IntersectionObserver(entries => {
     visible = entries.some(en => en.isIntersecting);
     if (visible) start();
@@ -771,19 +774,242 @@ function setAgentCite(cid) {
     el.classList.toggle('hl', el.dataset.chunk === cid);
   });
 }
+let geoReplayTimer = 0;
+let geoMorphTarget = 1;
+let geoWave = 0;
+let geoTweens = {};
+function tweenNum(el, to, suffix, dur) {
+  if (!el) return;
+  const key = el.id || suffix;
+  if (geoTweens[key]) cancelAnimationFrame(geoTweens[key]);
+  const from = parseFloat(el.textContent) || 0;
+  if (REDUCED_MOTION || from === to) { el.textContent = to + suffix; return; }
+  const start = performance.now();
+  function step(now) {
+    const p = Math.min(1, (now - start) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(from + (to - from) * e) + suffix;
+    if (p < 1) geoTweens[key] = requestAnimationFrame(step);
+    else delete geoTweens[key];
+  }
+  geoTweens[key] = requestAnimationFrame(step);
+}
+function mountGeoStageCanvas(cv) {
+  if (!cv) return;
+  let morph = agState.gphase === 'after' ? 1 : 0;
+  geoMorphTarget = morph;
+  const pkts = Array.from({ length: 48 }, (_, i) => ({
+    u: (i * 0.173) % 1,
+    spd: 0.0042 + (i % 6) * 0.0007,
+    src: i % 3,
+    eng: i % 6,
+    scatter: ((i * 29) % 100) / 100 - 0.5,
+    sz: 1.5 + (i % 3) * 0.55
+  }));
+  mountVisibleCanvas(cv, (ctx, w, h, isStatic) => {
+    ctx.clearRect(0, 0, w, h);
+    if (w < 10 || h < 10) return;
+    morph += (geoMorphTarget - morph) * (isStatic ? 1 : 0.075);
+    const srcX = w * 0.09, coreX = w * 0.44, coreY = h * 0.50, engX = w * 0.91;
+    const srcs = [0.26, 0.50, 0.74].map(r => [srcX, h * r]);
+    const engs = Array.from({ length: 6 }, (_, i) => [engX, h * (0.16 + i * 0.136)]);
+
+    ctx.strokeStyle = 'rgba(45,212,191,0.045)';
+    ctx.lineWidth = 1;
+    for (let gx = 40; gx < w; gx += 52) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+    }
+
+    for (let s = 0; s < 3; s++) {
+      const [sx, sy] = srcs[s];
+      ctx.strokeStyle = `rgba(${Math.round(148 - morph * 103)},${Math.round(163 + morph * 49)},${Math.round(184 + morph * 7)},${(0.12 + morph * 0.18).toFixed(3)})`;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.bezierCurveTo(srcX + (coreX - srcX) * 0.5, sy, srcX + (coreX - srcX) * 0.55, coreY, coreX, coreY);
+      ctx.stroke();
+    }
+    for (let e = 0; e < 6; e++) {
+      const [ex, ey] = engs[e];
+      ctx.strokeStyle = morph > 0.35
+        ? `rgba(45,212,191,${(0.08 + morph * 0.24).toFixed(3)})`
+        : 'rgba(148,163,184,0.10)';
+      ctx.lineWidth = 1 + morph * 0.4;
+      ctx.setLineDash(morph > 0.55 ? [] : [4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(coreX, coreY);
+      ctx.bezierCurveTo(coreX + (engX - coreX) * 0.45, coreY, coreX + (engX - coreX) * 0.55, ey, ex, ey);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    if (geoWave > 0 && geoWave < 1) {
+      const rad = 18 + geoWave * Math.max(w, h) * 0.58;
+      ctx.strokeStyle = `rgba(45,212,191,${((1 - geoWave) * 0.65).toFixed(3)})`;
+      ctx.lineWidth = 2.2 * (1 - geoWave * 0.6);
+      ctx.beginPath(); ctx.arc(coreX, coreY, rad, 0, Math.PI * 2); ctx.stroke();
+      if (!isStatic) geoWave = geoWave + 0.022 < 1 ? geoWave + 0.022 : 0;
+    }
+
+    for (const p of pkts) {
+      if (!isStatic) p.u = (p.u + p.spd * (0.58 + morph * 0.68)) % 1;
+      const u = p.u;
+      let px, py, al = 1;
+      if (u < 0.44) {
+        const k = u / 0.44;
+        const [sx, sy] = srcs[p.src];
+        const ease = k * k * (3 - 2 * k);
+        px = sx + (coreX - sx) * ease;
+        py = sy + (coreY - sy) * ease;
+        al = 0.25 + morph * 0.55;
+      } else {
+        const k = (u - 0.44) / 0.56;
+        const [ex, ey] = engs[p.eng];
+        const ease = k * k * (3 - 2 * k);
+        px = coreX + (ex - coreX) * ease;
+        const lockY = coreY + (ey - coreY) * ease;
+        const scatterOffset = (1 - morph) * p.scatter * h * 0.85 * Math.sin(k * Math.PI * 0.9);
+        py = lockY + scatterOffset;
+        al = (0.18 + morph * 0.72) * (1 - (1 - morph) * k * 0.85);
+      }
+      const r = Math.round(245 - morph * (245 - 94));
+      const g = Math.round(158 + morph * (234 - 158));
+      const b = Math.round(11 + morph * (212 - 11));
+      ctx.fillStyle = `rgba(${r},${g},${b},${al.toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(px, py, p.sz * (0.85 + morph * 0.2), 0, Math.PI * 2); ctx.fill();
+    }
+
+    for (const [sx, sy] of srcs) {
+      ctx.fillStyle = `rgba(45,212,191,${(0.14 + morph * 0.20).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(sx, sy, 8.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = morph > 0.4 ? '#5eead4' : '#cbd5e1';
+      ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+
+    ctx.save();
+    ctx.translate(coreX, coreY);
+    const coreR = 16 + morph * 4;
+    const grd = ctx.createRadialGradient(0, 0, 2, 0, 0, coreR * 2.2);
+    grd.addColorStop(0, morph > 0.4 ? 'rgba(45,212,191,0.42)' : 'rgba(245,158,11,0.28)');
+    grd.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grd;
+    ctx.beginPath(); ctx.arc(0, 0, coreR * 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = morph > 0.4 ? 'rgba(94,234,212,0.8)' : 'rgba(251,191,36,0.55)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash(morph > 0.5 ? [] : [4, 4]);
+    ctx.beginPath(); ctx.arc(0, 0, coreR, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = morph > 0.4 ? '#99f6e4' : '#fde68a';
+    ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    for (let i = 0; i < 6; i++) {
+      const [ex, ey] = engs[i];
+      if (morph > 0.35) {
+        ctx.fillStyle = `rgba(45,212,191,${(morph * 0.24).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(ex, ey, 8.5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = morph > 0.45 ? '#2dd4bf' : 'rgba(148,163,184,0.48)';
+      ctx.beginPath(); ctx.arc(ex, ey, 3.2 + morph * 0.8, 0, Math.PI * 2); ctx.fill();
+    }
+  });
+}
+function updateGeoPhase(phase, animate) {
+  const prev = agState.gphase;
+  agState.gphase = phase;
+  const g = GEO_DATA[phase];
+  const C = 213.6;
+  const off = (C * (1 - g.score / 100)).toFixed(1);
+  geoMorphTarget = g.isAfter ? 1 : 0;
+  if (animate && g.isAfter && prev !== 'after') geoWave = 0.01;
+
+  const box = document.getElementById('pipe3');
+  box.querySelectorAll('.ag-sb[data-gphase]').forEach(b => b.classList.toggle('active', b.dataset.gphase === phase));
+  const stage = document.getElementById('geoStage');
+  const stageFx = document.getElementById('geoStageFx');
+  if (stage) stage.dataset.gphase = phase;
+  if (stageFx) stageFx.dataset.gphase = phase;
+  const hudPill = document.getElementById('geoHudPill');
+  const hudStat = document.getElementById('geoHudStat');
+  if (hudPill) hudPill.innerHTML = g.isAfter ? '<i></i>发稿复测 · 6/6 引擎信号锁定' : '<i></i>基线状态 · 信号散逸 · 引用率低';
+  if (hudStat) hudStat.textContent = g.isAfter ? '可见度 15% → 42%（+27%）' : '可见度 15% · 待补齐结构化信源';
+
+  const ringVal = document.getElementById('geoRingVal');
+  if (ringVal) ringVal.setAttribute('stroke-dashoffset', off);
+  if (animate) {
+    tweenNum(document.getElementById('geoScoreNum'), g.score, '', 520);
+    tweenNum(document.getElementById('geoVisNum'), g.vis, '%', 560);
+  } else {
+    const sEl = document.getElementById('geoScoreNum'); if (sEl) sEl.textContent = String(g.score);
+    const vEl = document.getElementById('geoVisNum'); if (vEl) vEl.textContent = g.vis + '%';
+  }
+  const rt = document.getElementById('geoRingTitle');
+  if (rt) rt.textContent = g.isAfter ? '抓取与结构已达标' : '存在 3 项技术阻碍';
+  const rd = document.getElementById('geoRingDelta');
+  if (rd) {
+    rd.className = 'ag-delta' + (g.isAfter ? '' : ' base');
+    rd.textContent = g.isAfter ? '▲ 较基线 +30 分' : '基线初始诊断';
+  }
+  const vd = document.getElementById('geoVisDelta');
+  if (vd) {
+    vd.className = 'ag-delta' + (g.isAfter ? '' : ' base');
+    vd.textContent = g.badge;
+  }
+  const chksEl = document.getElementById('geoChks');
+  if (chksEl) chksEl.innerHTML = g.chks.map(([n, l, c]) => `<div class="ag-chk"><span>${n}</span><span class="ag-pill ${c}">${l}</span></div>`).join('');
+  const engEl = document.getElementById('geoEngs');
+  if (engEl) {
+    const rows = engEl.querySelectorAll('.ag-eng-row');
+    if (rows.length === g.eng.length) {
+      g.eng.forEach(([nm, v], i) => {
+        const sp = rows[i].querySelector('.ag-eng-t span');
+        const bar = rows[i].querySelector('.ag-eb i');
+        sp.className = g.isAfter ? '' : 'base';
+        if (animate) tweenNum(sp, v, '%', 520 + i * 35);
+        else sp.textContent = v + '%';
+        bar.className = g.isAfter ? '' : 'base';
+        bar.style.width = v + '%';
+      });
+    } else {
+      engEl.innerHTML = g.eng.map(([nm, v], i) => `<div class="ag-eng-row"><div class="ag-eng-t"><b>${nm}</b><span id="geoEngV${i}" class="${g.isAfter ? '' : 'base'}">${v}%</span></div><div class="ag-eb"><i class="${g.isAfter ? '' : 'base'}" style="width:${v}%"></i></div></div>`).join('');
+    }
+  }
+  const srcsEl = document.getElementById('geoSrcs');
+  if (srcsEl) srcsEl.innerHTML = g.srcs.map(([t, s, p]) => `<div class="ag-src"><div><b>${t}</b><small>${s}</small></div><em>${p}</em></div>`).join('');
+}
 function renderAgent() {
   document.querySelectorAll('.rt').forEach(b => b.classList.toggle('active', b.dataset.r === agState.tab));
   const box = document.getElementById('pipe3');
   if (agState.tab === 'geo') {
+    if (box.dataset.geoMounted === '1') {
+      updateGeoPhase(agState.gphase, true);
+      return;
+    }
     const g = GEO_DATA[agState.gphase];
     const C = 213.6;
     const off = (C * (1 - g.score / 100)).toFixed(1);
+    box.dataset.geoMounted = '1';
     box.innerHTML = `
       <div class="ag-bar">
         <span class="ag-bar-t"><i></i>AI 搜索可见度 · 基线与复测对比仪（演示数据）</span>
         <div class="ag-seg" role="tablist">
           <button type="button" class="ag-sb${agState.gphase === 'before' ? ' active' : ''}" data-gphase="before">优化前基线</button>
           <button type="button" class="ag-sb${agState.gphase === 'after' ? ' active' : ''}" data-gphase="after">发稿复测后</button>
+          <button type="button" class="ag-sb ag-sb-play" id="geoReplayBtn">▶ 对比演播</button>
+        </div>
+      </div>
+      <div class="geo-stage" id="geoStage" data-gphase="${agState.gphase}">
+        <canvas id="geoStageFx" data-gphase="${agState.gphase}" aria-hidden="true"></canvas>
+        <div class="geo-hud">
+          <div class="geo-hud-top">
+            <span class="geo-pill" id="geoHudPill"><i></i>${g.isAfter ? '发稿复测 · 6/6 引擎信号锁定' : '基线状态 · 信号散逸 · 引用率低'}</span>
+            <span class="geo-hud-stat" id="geoHudStat">${g.isAfter ? '可见度 15% → 42%（+27%）' : '可见度 15% · 待补齐结构化信源'}</span>
+          </div>
+          <div class="geo-hud-foot">
+            <span>高信源内容矩阵</span>
+            <span>→ 品牌语义信号核 →</span>
+            <span>6 大 AI 引擎实时引用</span>
+          </div>
         </div>
       </div>
       <div class="ag-grid3">
@@ -793,35 +1019,37 @@ function renderAgent() {
             <div class="ag-ring">
               <svg viewBox="0 0 82 82" aria-hidden="true">
                 <circle class="trk" cx="41" cy="41" r="34"></circle>
-                <circle class="val" cx="41" cy="41" r="34" stroke-dasharray="${C}" stroke-dashoffset="${off}"></circle>
+                <circle class="val" id="geoRingVal" cx="41" cy="41" r="34" stroke-dasharray="${C}" stroke-dashoffset="${off}"></circle>
               </svg>
-              <div class="ag-ring-n">${g.score}</div>
+              <div class="ag-ring-n" id="geoScoreNum">${g.score}</div>
             </div>
             <div class="ag-ring-meta">
-              <b>${g.isAfter ? '抓取与结构已达标' : '存在 3 项技术阻碍'}</b>
+              <b id="geoRingTitle">${g.isAfter ? '抓取与结构已达标' : '存在 3 项技术阻碍'}</b>
               <small>爬虫 · Schema · 口径一致性</small>
-              <span class="ag-delta${g.isAfter ? '' : ' base'}">${g.isAfter ? '▲ 较基线 +30 分' : '基线初始诊断'}</span>
+              <span class="ag-delta${g.isAfter ? '' : ' base'}" id="geoRingDelta">${g.isAfter ? '▲ 较基线 +30 分' : '基线初始诊断'}</span>
             </div>
           </div>
-          <div class="ag-chks">${g.chks.map(([n, l, c]) => `<div class="ag-chk"><span>${n}</span><span class="ag-pill ${c}">${l}</span></div>`).join('')}</div>
+          <div class="ag-chks" id="geoChks">${g.chks.map(([n, l, c]) => `<div class="ag-chk"><span>${n}</span><span class="ag-pill ${c}">${l}</span></div>`).join('')}</div>
         </div>
         <div class="ag-col">
           <div class="ag-h">02 · 6 大主流 AI 引擎 <span>联网 + 记忆双口径</span></div>
           <div class="ag-kpi">
             <div><div class="ag-kpi-l">未点名品牌可见度</div></div>
-            <div class="ag-kpi-v"><b>${g.vis}%</b><span class="ag-delta${g.isAfter ? '' : ' base'}">${g.badge}</span></div>
+            <div class="ag-kpi-v"><b id="geoVisNum">${g.vis}%</b><span class="ag-delta${g.isAfter ? '' : ' base'}" id="geoVisDelta">${g.badge}</span></div>
           </div>
-          <div class="ag-engs">${g.eng.map(([nm, v]) => `<div><div class="ag-eng-t"><b>${nm}</b><span class="${g.isAfter ? '' : 'base'}">${v}%</span></div><div class="ag-eb"><i class="${g.isAfter ? '' : 'base'}" style="width:${v}%"></i></div></div>`).join('')}</div>
+          <div class="ag-engs" id="geoEngs">${g.eng.map(([nm, v], i) => `<div class="ag-eng-row"><div class="ag-eng-t"><b>${nm}</b><span id="geoEngV${i}" class="${g.isAfter ? '' : 'base'}">${v}%</span></div><div class="ag-eb"><i class="${g.isAfter ? '' : 'base'}" style="width:${v}%"></i></div></div>`).join('')}</div>
         </div>
         <div class="ag-col">
           <div>
             <div class="ag-h">03 · 信源引用占比 <span>归因追踪</span></div>
-            <div class="ag-srcs">${g.srcs.map(([t, s, p]) => `<div class="ag-src"><div><b>${t}</b><small>${s}</small></div><em>${p}</em></div>`).join('')}</div>
+            <div class="ag-srcs" id="geoSrcs">${g.srcs.map(([t, s, p]) => `<div class="ag-src"><div><b>${t}</b><small>${s}</small></div><em>${p}</em></div>`).join('')}</div>
           </div>
           <div class="ag-foot"><span>低分页自动转写稿队列</span><strong>备案 Beijing-LMUAI-20251201S0138</strong></div>
         </div>
       </div>`;
+    mountGeoStageCanvas(document.getElementById('geoStageFx'));
   } else if (agState.tab === 'seo') {
+    box.dataset.geoMounted = '0';
     const ch = SEO_CHANNELS[agState.channel];
     box.innerHTML = `
       <div class="ag-bar">
@@ -855,6 +1083,7 @@ function renderAgent() {
         </div>
       </div>`;
   } else {
+    box.dataset.geoMounted = '0';
     const isIn = agState.kbMode === 'in';
     box.innerHTML = `
       <div class="ag-bar">
@@ -1114,8 +1343,13 @@ renderProcs();
 
 document.addEventListener('click', e => {
   const mb = e.target.closest('.mb'); if (mb) setM(mb.dataset.m);
-  const rt = e.target.closest('.rt'); if (rt) setR(rt.dataset.r);
-  const gp = e.target.closest('.ag-sb[data-gphase]'); if (gp) { agState.gphase = gp.dataset.gphase; renderAgent(); }
+  const rt = e.target.closest('.rt'); if (rt) { if (geoReplayTimer) { clearTimeout(geoReplayTimer); geoReplayTimer = 0; } setR(rt.dataset.r); }
+  const gp = e.target.closest('.ag-sb[data-gphase]'); if (gp) { if (geoReplayTimer) { clearTimeout(geoReplayTimer); geoReplayTimer = 0; } updateGeoPhase(gp.dataset.gphase, true); }
+  if (e.target.id === 'geoReplayBtn') {
+    if (geoReplayTimer) clearTimeout(geoReplayTimer);
+    updateGeoPhase('before', true);
+    geoReplayTimer = setTimeout(() => { geoReplayTimer = 0; updateGeoPhase('after', true); }, 1500);
+  }
   const ch = e.target.closest('.ag-sb[data-ch]'); if (ch) { agState.channel = ch.dataset.ch; renderAgent(); }
   const km = e.target.closest('.ag-sb[data-kbm]'); if (km) { agState.kbMode = km.dataset.kbm; agState.activeCite = '1'; renderAgent(); }
   const ct = e.target.closest('.ag-cite[data-cite]'); if (ct) setAgentCite(ct.dataset.cite);
