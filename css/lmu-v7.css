@@ -34,7 +34,10 @@ footer .brand-badge{color:var(--api);background:var(--api-soft);border-color:rgb
 .nav-m a{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .nav-m a:hover{color:#fff}
 .nav-m a i{width:6px;height:6px;display:inline-block}
-.nav-r{display:flex;gap:10px}
+.nav-r{display:flex;align-items:center;gap:14px}
+.nav-u{display:inline-flex;align-items:center;gap:14px;font:600 12.5px var(--sans);color:rgba(255,255,255,.72)}
+.nav-u a{white-space:nowrap;transition:color .15s}
+.nav-u a:hover{color:#fff}
 .btn{
   display:inline-flex;align-items:center;gap:7px;padding:9px 18px;font-size:13px;font-weight:700;
   border:1px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer;transition:all .15s;
@@ -641,4 +644,32 @@ footer{padding:52px 0 32px;background:var(--fog);border-top:1px solid var(--line
   .ds-cell{border-bottom-color:var(--stone-line)}
   .legal-wrap{padding:36px 16px 56px}
   .legal_doc{padding:26px 20px}
+}
+
+/* Resource Strip (Blog + Community) */
+.res-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px}
+.res-card{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  padding:22px 24px;border:1px solid var(--line2);background:#fff;
+  transition:border-color .16s,background .16s,transform .16s;
+}
+.res-card:hover{border-color:var(--api);background:var(--api-soft);transform:translateY(-1px)}
+.res-body{min-width:0;flex:1 1 220px}
+.res-k{display:inline-flex;align-items:center;gap:7px;font:700 11px var(--mono);letter-spacing:.08em;color:var(--api);margin-bottom:6px}
+.res-k i{width:6px;height:6px;background:var(--api);display:inline-block}
+.res-card h3{margin:0 0 4px;font-size:17.5px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.res-card p{margin:0;font-size:13.2px;color:var(--ink2);line-height:1.6}
+.res-cta{
+  display:inline-flex;align-items:center;gap:6px;padding:9px 15px;white-space:nowrap;
+  border:1px solid var(--line2);background:#fff;color:var(--ink);font:700 12.6px var(--sans);
+  transition:all .15s;
+}
+.res-card:hover .res-cta{border-color:var(--api);color:var(--api)}
+@media(max-width:760px){
+  .res-strip{grid-template-columns:1fr}
+  .res-card{padding:18px 20px}
+}
+@media(max-width:560px){
+  .nav-u{gap:10px}
+  .nav-u .nav-u-sub{display:none}
 }
