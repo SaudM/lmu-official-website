@@ -50,7 +50,7 @@
     </div>
     <div class="tele">
       <div class="tc"><span>国内直连节点</span><b><i></i>北京直连 · 低延迟</b></div>
-      <div class="tc"><span>兼容协议</span><b>OpenAI /v1 标准协议</b></div>
+      <div class="tc"><span>兼容协议</span><b>OpenAI / Anthropic 协议</b></div>
       <div class="tc"><span>接入模型矩阵</span><b>60+ 主流多模态模型</b></div>
       <div class="tc"><span>合规资质</span><b>ICP · 网安 · 生成式 AI 三备案</b></div>
     </div>
@@ -67,7 +67,7 @@
             <span class="p-aud">面向开发者与企业研发</span>
           </div>
           <h2>大模型统一网关 · LMU API</h2>
-          <p class="hall-sub">兼容 OpenAI 标准协议，一枚密钥调度 DeepSeek V4、通义千问 Qwen4、智谱 GLM-5.4、Kimi K3、MiniMax M4、小米 MiMo 及豆包 Seedance 等 60+ 主流大模型。</p>
+          <p class="hall-sub">兼容 OpenAI / Anthropic 标准协议，一枚密钥调度 DeepSeek V4、通义千问 Qwen4、智谱 GLM-5.4、Kimi K3、MiniMax M4、小米 MiMo 及豆包 Seedance 等 60+ 主流大模型。</p>
         </div>
         <div class="hall-cta">
           <a class="btn" href="https://api.lmuai.com/models" target="_blank" rel="noopener">全部 60+ 模型 ↗</a>
@@ -99,9 +99,9 @@
           <path id="br-more-flagships"  d="M 590 172 C 655 172,665 319,725 319" fill="none" stroke="#cbd5e1" stroke-width="2"/>
           <rect x="20" y="134" width="170" height="76" fill="#fff" stroke="#0a0b0e" stroke-width="1.5"/>
           <text x="105" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#0a0b0e">业务后端 / IDE</text>
-          <text x="105" y="186" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" fill="#6b7280">OpenAI SDK</text>
+          <text x="105" y="186" text-anchor="middle" font-size="10.2" font-family="ui-monospace,monospace" fill="#6b7280">OpenAI / Anthropic SDK</text>
           <rect x="330" y="124" width="260" height="96" fill="#0a0b0e"/>
-          <text x="460" y="161" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">api.lmuai.com/v1</text>
+          <text x="460" y="161" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">api.lmuai.com</text>
           <text x="460" y="183" text-anchor="middle" font-size="11.5" font-family="ui-monospace,monospace" fill="#9ca3af">鉴权 · 限额 · 审计 · 按量</text>
           <text x="460" y="204" text-anchor="middle" font-size="11.5" font-weight="600" fill="#93c5fd">北京节点直连</text>
           <g id="nd-deepseek-flash"><rect x="725" y="8" width="238" height="34" fill="#fff" stroke="#cbd5e1"/><text x="741" y="29" font-size="12.5" font-weight="700">DeepSeek V4.1 Flash</text><text x="950" y="29" text-anchor="end" font-size="11.5" fill="#6b7280">高速</text></g>
@@ -483,7 +483,7 @@ models = [m.id for m in client.models.list().data]
     <div class="kv"><span>模型 ID</span><b style="font-family:var(--mono);font-size:14.5px">${k}</b></div>
     <div class="kv"><span>模型定位</span><b>${m.role}</b></div>
     <div class="kv"><span>上下文窗口</span><b>${m.ctx}</b></div>
-    <div class="kv"><span>协议与结算</span><b>OpenAI · ${m.bill}</b></div>`;
+    <div class="kv"><span>协议与结算</span><b>OpenAI / Anthropic · 按量</b></div>`;
     document.getElementById('apiCode').textContent =
 `from openai import OpenAI
 client = OpenAI(api_key="sk-lmu-...", base_url="https://api.lmuai.com/v1")
