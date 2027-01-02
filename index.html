@@ -89,7 +89,6 @@
         <button class="mb mb-more" data-m="more-flagships" type="button">其他旗舰模型 · 60+</button>
       </div>
       <div class="topo">
-        <canvas id="topoFx" class="bg-fx" aria-hidden="true"></canvas>
         <svg viewBox="0 0 980 346" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LMU API 路由拓扑">
           <path d="M 246 74 C 288 74,294 150,330 150" fill="none" stroke="#1d4ed8" stroke-width="2.2" class="flow-on"/>
           <path d="M 246 172 L 330 172" fill="none" stroke="#1d4ed8" stroke-width="2.2" class="flow-on"/>
@@ -219,8 +218,7 @@
   </section>
 
   <!-- PRODUCT 04: LMU Tools — MacUnburden (Pure White Hardware Utility) -->
-  <section id="p04" class="hall hall-white p04 hall-fx">
-    <canvas id="macFx" class="bg-fx mac-fx" aria-hidden="true"></canvas>
+  <section id="p04" class="hall hall-white p04">
     <div class="wrap">
       <div class="hall-head">
         <div>
@@ -404,7 +402,6 @@
 
 <script>
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let setMacHeat = () => {};
 function mountVisibleCanvas(cv, drawFn) {
   if (!cv) return;
   const ctx = cv.getContext('2d');
@@ -520,48 +517,6 @@ function mountVisibleCanvas(cv, drawFn) {
   });
 })();
 
-/* 1b. #p01 API Gateway Optical Fiber Stream */
-(function(){
-  const cv = document.getElementById('topoFx');
-  const pkts = Array.from({ length: 18 }, (_, i) => ({
-    u: (i * 0.137) % 1,
-    spd: 0.00095 + (i % 4) * 0.00022,
-    lane: i % 8,
-    size: 1.5 + (i % 3) * 0.45
-  }));
-  function posAt(u, lane, w, h) {
-    const midY = h * 0.50;
-    const targetY = h * (0.08 + lane * 0.12);
-    if (u < 0.36) {
-      const k = u / 0.36;
-      const startY = [0.21, 0.50, 0.79][lane % 3] * h;
-      return [k * w * 0.36, startY + (midY - startY) * (k * k * (3 - 2 * k))];
-    }
-    if (u < 0.54) {
-      return [w * (0.36 + (u - 0.36)), midY];
-    }
-    const k = (u - 0.54) / 0.46;
-    const ease = k * k * (3 - 2 * k);
-    return [w * (0.54 + k * 0.46), midY + (targetY - midY) * ease];
-  }
-  mountVisibleCanvas(cv, (ctx, w, h, isStatic) => {
-    ctx.clearRect(0, 0, w, h);
-    for (const p of pkts) {
-      const [x, y] = posAt(p.u, p.lane, w, h);
-      const [x0, y0] = posAt(Math.max(0, p.u - 0.055), p.lane, w, h);
-      const grad = ctx.createLinearGradient(x0, y0, x, y);
-      grad.addColorStop(0, 'rgba(29,78,216,0)');
-      grad.addColorStop(1, 'rgba(29,78,216,0.18)');
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = p.size;
-      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x, y); ctx.stroke();
-      ctx.fillStyle = 'rgba(29,78,216,0.18)';
-      ctx.beginPath(); ctx.arc(x, y, p.size * 0.95, 0, Math.PI * 2); ctx.fill();
-      if (!isStatic) p.u = (p.u + p.spd) % 1;
-    }
-  });
-})();
-
 /* 1c. LMU Agent Optical Harmonic Lattice */
 (function(){
   const cv = document.getElementById('agentFx');
@@ -607,48 +562,6 @@ function mountVisibleCanvas(cv, drawFn) {
       ctx.beginPath(); ctx.arc(pt.x, pt.y, hot ? 2.1 : 1.25, 0, Math.PI * 2); ctx.fill();
     }
     if (!isStatic) t += 0.005;
-  });
-})();
-
-/* 1d. MacUnburden Interactive Thermal Particle Field */
-(function(){
-  const cv = document.getElementById('macFx');
-  let curHeat = 1, targetHeat = 1;
-  setMacHeat = function(sysCpu) {
-    targetHeat = Math.max(0, Math.min(1, (sysCpu - 22) / 56));
-    cv.dataset.thermal = targetHeat > 0.35 ? 'warm' : 'cool';
-  };
-  const ps = Array.from({ length: 32 }, (_, i) => ({
-    x: ((i * 73) % 100) / 100,
-    y: ((i * 41) % 100) / 100,
-    r: 1.8 + (i % 4) * 0.85,
-    ph: i * 0.7,
-    vy: 0.00045 + (i % 4) * 0.00018
-  }));
-  cv.dataset.thermal = 'warm';
-  mountVisibleCanvas(cv, (ctx, w, h, isStatic) => {
-    ctx.clearRect(0, 0, w, h);
-    curHeat += (targetHeat - curHeat) * (isStatic ? 1 : 0.035);
-    const spdMul = 0.16 + curHeat * 0.95;
-    const red = Math.round(15 + curHeat * (217 - 15));
-    const grn = Math.round(118 + curHeat * (119 - 118));
-    const blu = Math.round(110 + curHeat * (6 - 110));
-    const alpha = 0.16 + curHeat * 0.14;
-    for (const p of ps) {
-      if (!isStatic) {
-        p.ph += 0.012 * spdMul;
-        p.y -= p.vy * spdMul;
-        if (p.y < -0.04) p.y = 1.04;
-      }
-      const x = p.x * w + Math.sin(p.ph) * (6 + curHeat * 14);
-      const y = p.y * h;
-      ctx.fillStyle = `rgba(${red},${grn},${blu},${alpha.toFixed(3)})`;
-      ctx.beginPath(); ctx.arc(x, y, p.r, 0, Math.PI * 2); ctx.fill();
-      if (p.r > 3.2) {
-        ctx.fillStyle = `rgba(${red},${grn},${blu},${(alpha * 0.35).toFixed(3)})`;
-        ctx.beginPath(); ctx.arc(x, y, p.r * 2.4, 0, Math.PI * 2); ctx.fill();
-      }
-    }
   });
 })();
 
@@ -1280,7 +1193,6 @@ function renderProcs() {
   const relCpu = selProcs.reduce((s, p) => s + p.cpu, 0);
   const relGpu = selProcs.reduce((s, p) => s + p.gpu, 0);
   const { sysCpu, sysGpu, sysMem, isCool } = getSysLoad();
-  setMacHeat(sysCpu, sysGpu);
 
   const statusText = isCool
     ? '已安全释放高负载（凉爽静音）'
