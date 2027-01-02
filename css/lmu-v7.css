@@ -125,6 +125,7 @@ h1 .hl{display:block;white-space:nowrap}
 }
 .mb:hover{color:var(--ink);background:#f9fafb}
 .mb.active{background:var(--api);color:#fff}
+.mb.mb-more{color:var(--api)}.mb.mb-more.active{color:#fff}
 .topo{border:1px solid var(--line);background:#f8fafc;padding:20px;margin-bottom:20px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .topo svg{display:block;width:100%;min-width:720px;height:auto}
 .topo-hint{display:none;font:600 11.5px var(--sans);color:var(--muted);margin:-12px 0 18px;text-align:right}
