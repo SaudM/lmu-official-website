@@ -254,22 +254,44 @@
       </div>
 
       <div class="tool-grid">
-        <div class="mac-dash">
-          <div class="md-top">
-            <b id="mdStatus"><i class="md-dot" id="mdDot"></i><span>MacUnburden · 检测到高负载进程</span></b>
-            <button class="btn" id="resetToolBtn" type="button" style="padding:6px 12px;font-size:12px;display:none">重置演示</button>
+        <div class="mac-stage">
+          <div class="mac-menubar" aria-label="macOS 菜单栏状态预览">
+            <div class="mb-left">
+              <span class="mb-app">MacUnburden</span>
+              <span class="mb-item">进程</span>
+              <span class="mb-item">监控</span>
+              <span class="mb-item">偏好设置</span>
+            </div>
+            <span class="mb-pill" id="mbPill"><i class="md-dot" id="mbDot"></i><span id="mbStat">CPU 78% · GPU 62%</span></span>
           </div>
-          <div class="md-metrics" id="mdMetrics"></div>
-          <div class="md-head">
-            <span></span><span>进程与归属应用</span><span>安全分级</span><span>CPU</span><span>GPU</span>
-          </div>
-          <div id="procList"></div>
-          <div class="md-foot">
-            <span id="mdSummary"></span>
-            <button class="btn btn-blk" id="coolBtn" type="button" style="padding:7px 16px;font-size:12.5px">一键释放</button>
+          <div class="mac-dash">
+            <div class="md-top">
+              <div class="md-top-l">
+                <img class="md-app-ic" src="images/macunburden-icon.png" alt="MacUnburden 应用图标">
+                <b id="mdStatus"><i class="md-dot" id="mdDot"></i><span>MacUnburden · 检测到高负载进程</span></b>
+              </div>
+              <button class="btn" id="resetToolBtn" type="button" style="padding:6px 12px;font-size:12px;display:none">重置演示</button>
+            </div>
+            <div class="md-metrics" id="mdMetrics"></div>
+            <div class="md-spark" id="mdSpark"></div>
+            <div class="md-head">
+              <span></span><span>进程与归属应用</span><span>安全分级</span><span>CPU</span><span>GPU</span>
+            </div>
+            <div id="procList"></div>
+            <div class="md-foot">
+              <span id="mdSummary"></span>
+              <button class="btn btn-blk" id="coolBtn" type="button" style="padding:7px 16px;font-size:12.5px">一键释放</button>
+            </div>
           </div>
         </div>
         <div>
+          <div class="mac-id">
+            <img src="images/macunburden-icon.png" alt="MacUnburden 图标">
+            <div class="mac-id-t">
+              <b>MacUnburden</b>
+              <span class="mac-chip">Apple Silicon M1–M4 · 1.9 MB SwiftUI</span>
+            </div>
+          </div>
           <h3 style="margin:0 0 10px;font-size:23px;line-height:1.28;letter-spacing:-.02em">每进程实测 GPU%，连活动监视器都看不到</h3>
           <p style="margin:0;color:var(--ink2);font-size:14.5px;line-height:1.75">通过读取 Apple Silicon 的 AGX 显卡驱动进程记账，免 sudo、免关 SIP 拿到真实每进程 GPU%；自动将 Helper 归属到父应用，系统核心进程禁止勾选，确认后以 SIGTERM 优雅释放。</p>
           <div class="t-cmp">
@@ -922,6 +944,43 @@ const INIT_PROCS = [
   { id: 'sys', name: 'launchd / coreaudiod', sub: '系统核心守护（锁定）', tier: 'no', tierLabel: '请勿结束', cpu: 4, gpu: 0, mem: 6, locked: true, sel: false, released: false }
 ];
 let procs = INIT_PROCS.map(p => ({ ...p }));
+const INIT_CPU_HIST = [72, 76, 74, 81, 77, 79, 78];
+const INIT_GPU_HIST = [58, 63, 60, 65, 61, 64, 62];
+let cpuHist = [...INIT_CPU_HIST];
+let gpuHist = [...INIT_GPU_HIST];
+
+function sparkSvg(cArr, gArr, isCool) {
+  const W = 400, H = 48, n = cArr.length;
+  const pt = (arr, i) => `${((i / (n - 1)) * W).toFixed(1)},${(H - 3 - (Math.max(0, Math.min(100, arr[i])) / 100) * (H - 8)).toFixed(1)}`;
+  const cLine = cArr.map((_, i) => pt(cArr, i)).join(' ');
+  const gLine = gArr.map((_, i) => pt(gArr, i)).join(' ');
+  const cArea = `0,${H} ${cLine} ${W},${H}`;
+  const cStroke = isCool ? '#0f766e' : '#dc2626';
+  const cFill = isCool ? 'rgba(15,118,110,.10)' : 'rgba(220,38,38,.09)';
+  const lastC = pt(cArr, n - 1).split(',');
+  const lastG = pt(gArr, n - 1).split(',');
+  return `<div class="md-sp-h"><span>实时负载波形（释放前后直观对比）</span><span class="sp-lg"><span><i style="background:${cStroke}"></i>CPU</span><span><i style="background:#1d4ed8"></i>GPU</span></span></div>
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="12" x2="${W}" y2="12" stroke="#e5e7eb" stroke-width="0.7" stroke-dasharray="3 3"/>
+      <line x1="0" y1="28" x2="${W}" y2="28" stroke="#e5e7eb" stroke-width="0.7" stroke-dasharray="3 3"/>
+      <polygon points="${cArea}" fill="${cFill}"/>
+      <polyline points="${cLine}" fill="none" stroke="${cStroke}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline points="${gLine}" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${lastC[0]}" cy="${lastC[1]}" r="2.6" fill="${cStroke}"/>
+      <circle cx="${lastG[0]}" cy="${lastG[1]}" r="2.3" fill="#1d4ed8"/>
+    </svg>`;
+}
+
+function getSysLoad() {
+  const active = procs.filter(p => !p.released);
+  const remCpu = active.reduce((s, p) => s + p.cpu, 0);
+  const remGpu = active.reduce((s, p) => s + p.gpu, 0);
+  const remMem = active.reduce((s, p) => s + p.mem, 0);
+  const sysCpu = Math.min(98, Math.max(8, Math.round(remCpu * 0.35 + 1)));
+  const sysGpu = Math.min(96, Math.max(4, Math.round(remGpu * 0.58 + 2)));
+  const sysMem = Math.min(95, Math.max(26, remMem + 11));
+  return { sysCpu, sysGpu, sysMem, isCool: sysCpu < 30 && sysGpu < 20 };
+}
 
 function renderProcs() {
   const active = procs.filter(p => !p.released);
@@ -929,19 +988,18 @@ function renderProcs() {
   const selProcs = active.filter(p => p.sel && !p.locked);
   const relCpu = selProcs.reduce((s, p) => s + p.cpu, 0);
   const relGpu = selProcs.reduce((s, p) => s + p.gpu, 0);
-
-  const remCpu = active.reduce((s, p) => s + p.cpu, 0);
-  const remGpu = active.reduce((s, p) => s + p.gpu, 0);
-  const remMem = active.reduce((s, p) => s + p.mem, 0);
-  const sysCpu = Math.min(98, Math.max(8, Math.round(remCpu * 0.35 + 1)));
-  const sysGpu = Math.min(96, Math.max(4, Math.round(remGpu * 0.58 + 2)));
-  const sysMem = Math.min(95, Math.max(26, remMem + 11));
-  const isCool = sysCpu < 30 && sysGpu < 20;
+  const { sysCpu, sysGpu, sysMem, isCool } = getSysLoad();
 
   const statusText = isCool
-    ? 'MacUnburden · 已安全释放高负载（凉爽静音）'
-    : (releasedCount > 0 ? 'MacUnburden · 部分释放，可继续勾选' : 'MacUnburden · 检测到高负载进程');
+    ? '已安全释放高负载（凉爽静音）'
+    : (releasedCount > 0 ? '部分释放，可继续勾选' : '检测到高负载进程');
   document.getElementById('mdStatus').innerHTML = `<i class="md-dot${isCool ? ' cool' : ''}" id="mdDot"></i><span>${statusText}</span>`;
+  const mbPill = document.getElementById('mbPill');
+  const mbDot = document.getElementById('mbDot');
+  if (mbPill) mbPill.classList.toggle('cool', isCool);
+  if (mbDot) mbDot.classList.toggle('cool', isCool);
+  const mbStat = document.getElementById('mbStat');
+  if (mbStat) mbStat.textContent = `CPU ${sysCpu}% · GPU ${sysGpu}%`;
   document.getElementById('resetToolBtn').style.display = releasedCount > 0 ? 'inline-flex' : 'none';
 
   const cls = (v, hi, wm) => v >= hi ? 'hot' : (v >= wm ? 'warm' : 'cool');
@@ -949,6 +1007,7 @@ function renderProcs() {
     <div class="md-m"><span>整机 CPU</span><b class="${cls(sysCpu, 65, 30)}">${sysCpu}%</b></div>
     <div class="md-m"><span>整机 GPU</span><b class="${cls(sysGpu, 50, 20)}">${sysGpu}%</b></div>
     <div class="md-m"><span>内存占用</span><b class="${cls(sysMem, 75, 50)}">${sysMem}%</b></div>`;
+  document.getElementById('mdSpark').innerHTML = sparkSvg(cpuHist, gpuHist, isCool);
 
   const banner = releasedCount > 0
     ? `<div class="md-empty">已通过 SIGTERM 优雅结束 ${releasedCount} 个进程 · 系统核心进程始终保持锁定保护</div>`
@@ -1017,12 +1076,26 @@ document.addEventListener('click', e => {
     const p = procs.find(x => x.id === pr.dataset.pid);
     if (p && !p.locked && !p.released) { p.sel = !p.sel; renderProcs(); }
   }
-  if (e.target.id === 'resetToolBtn') { procs = INIT_PROCS.map(p => ({ ...p })); renderProcs(); }
+  if (e.target.id === 'resetToolBtn') {
+    procs = INIT_PROCS.map(p => ({ ...p }));
+    cpuHist = [...INIT_CPU_HIST];
+    gpuHist = [...INIT_GPU_HIST];
+    renderProcs();
+  }
   if (e.target.id === 'coolBtn') {
     if (e.target.dataset.mode === 'reset') {
       procs = INIT_PROCS.map(p => ({ ...p }));
+      cpuHist = [...INIT_CPU_HIST];
+      gpuHist = [...INIT_GPU_HIST];
     } else {
+      const prevC = cpuHist[cpuHist.length - 1];
+      const prevG = gpuHist[gpuHist.length - 1];
       procs.forEach(p => { if (p.sel && !p.locked) { p.released = true; p.sel = false; } });
+      const { sysCpu, sysGpu } = getSysLoad();
+      const midC = Math.round((prevC + sysCpu) * 0.5);
+      const midG = Math.round((prevG + sysGpu) * 0.5);
+      cpuHist = [...cpuHist.slice(-4), prevC, midC, sysCpu, sysCpu, sysCpu];
+      gpuHist = [...gpuHist.slice(-4), prevG, midG, sysGpu, sysGpu, sysGpu];
     }
     renderProcs();
   }
